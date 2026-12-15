@@ -166,6 +166,9 @@ label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#b9c6c1}
 input,textarea{font:16px Archivo,sans-serif;color:#eef1ef;background:#182019;border:1px solid #33433d;border-radius:8px;padding:13px 14px;width:100%}
 textarea{min-height:130px;resize:vertical}
 #ok{min-height:1.5em;margin:0;color:var(--sea);font-weight:600}
+#ok.err{color:#ff9a8a}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#f-btn[disabled]{opacity:.6;cursor:default;transform:none}
 footer .fbar{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer nav a{text-decoration:none;font-weight:600}
@@ -251,10 +254,12 @@ footer nav a{text-decoration:none;font-weight:600}
   <h2 class="cap">Got an idea? <span>Let's make it</span><span class="or-t">.</span></h2>
   <div class="contact">
     <p style="font-size:19px;max-width:36ch;margin:0;color:#b9c6c1">Tell me a bit about the project, the timeline and what success looks like. I'll get back to you soon.</p>
-    <form id="f">
-      <div class="two"><label for="f-n">Name<input id="f-n" required autocomplete="name"></label><label for="f-e">Email address<input id="f-e" type="email" required autocomplete="email"></label></div>
-      <label for="f-m">Message<textarea id="f-m" required></textarea></label>
-      <div><button class="btn sea" type="submit">Start a project ↗</button></div>
+    <form id="f" action="https://formspree.io/f/xkjbbdzq" method="POST">
+      <div class="two"><label for="f-n">Name<input id="f-n" name="name" required autocomplete="name" maxlength="120"></label><label for="f-e">Email address<input id="f-e" name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+      <label for="f-m">Message<textarea id="f-m" name="message" required maxlength="5000"></textarea></label>
+      <input type="hidden" name="_subject" value="New message from markpauldaniel.com">
+      <div class="trap" aria-hidden="true"><label for="f-g">Leave this empty</label><input id="f-g" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div><button class="btn sea" type="submit" id="f-btn">Start a project ↗</button></div>
       <p id="ok" role="status"></p>
     </form>
   </div>
@@ -386,7 +391,16 @@ if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(
 const moon=document.querySelector('.moon');let tick=false;
 if(!reduce)addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;moon.style.setProperty('--r',(scrollY*.25).toFixed(1)+'deg')})},{passive:true});
 
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Got it! I\'ll write back faster than a pumpkin meets candy corn. (Preview only: nothing was actually sent yet.)'});
+// contact form: sends to Formspree without leaving the page
+{const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=document.getElementById('f-btn'),label=btn.textContent;
+f.addEventListener('submit',async e=>{e.preventDefault();
+  if(f.elements._gotcha.value){ok.className='';ok.textContent='Got it!';f.reset();return}
+  btn.disabled=true;btn.textContent='Sending…';ok.className='';ok.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(r.ok){f.reset();ok.textContent="Got it! I'll write back faster than a pumpkin meets candy corn."}
+    else{let msg='Something went sideways. Please try again, or email markpauldaniel@gmail.com.';try{const d=await r.json();if(d&&d.errors&&d.errors.length)msg=d.errors.map(x=>x.message).join(' ')}catch(_){}ok.className='err';ok.textContent=msg}
+  }catch(_){ok.className='err';ok.textContent="That didn't send. Check your connection and try again, or email markpauldaniel@gmail.com."}
+  btn.disabled=false;btn.textContent=label})}
 }
 </script>
 </body>
