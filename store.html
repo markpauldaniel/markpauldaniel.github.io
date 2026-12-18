@@ -137,6 +137,33 @@ footer img{height:70px;width:auto;margin-bottom:10px}
 footer button.link{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid var(--or)}
 footer button.link:focus-visible{outline:3px solid var(--or)}
 .legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(248,244,236,.2);max-width:70ch;color:#cfe0de}
+/* motion: starfields, meteors, 3D scroll */
+.sky{position:relative;overflow:hidden}
+.sky>canvas.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sky>.wrap,.sky>*:not(canvas){position:relative;z-index:1}
+.tilt{transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(var(--ty,0px)) scale(var(--sc,1));transform-origin:50% 50%;box-shadow:0 30px 60px rgba(13,48,54,.25);will-change:transform}
+.flip{transform:perspective(900px) rotateX(var(--fx,0deg));transform-origin:50% 100%;opacity:var(--fo,1)}
+.js .rise{opacity:0;transform:translateY(28px) rotateX(18deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rise.in{opacity:1;transform:none}
+.oc{transform-style:preserve-3d}
+.oc.in:hover{transform:perspective(700px) rotateX(6deg) rotateY(-6deg) translateY(-4px)}
+.lidsec{background:var(--cream)}
+.lidrail{height:300vh}
+.lidstick{position:sticky;top:68px;height:calc(100svh - 68px);display:grid;align-items:center;overflow:hidden}
+.lidgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.lidgrid h2{font-size:clamp(32px,4vw,52px);margin-bottom:14px}
+.lidlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.lidlist li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid transparent;transition:background .3s,border-color .3s,transform .3s}
+.lidlist li i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(13,48,54,.2)}
+.lidlist li b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.lidlist li span{color:var(--mut);font-size:14px}
+.lidlist li.on{background:#fff;border-color:var(--ink);transform:translateX(8px)}
+.ringbox{position:relative;perspective:1300px;height:min(60svh,520px);display:grid;place-items:center}
+.ring{position:relative;width:min(300px,52vw);aspect-ratio:1;transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg));--r:calc(min(300px,52vw) * .78)}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;transform:rotateY(calc(var(--i) * 90deg)) translateZ(var(--r));box-shadow:0 24px 40px rgba(13,48,54,.22)}
+.ringfloor{position:absolute;bottom:2%;left:15%;right:15%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,48,54,.22),transparent)}
+@media(max-width:900px){.lidgrid{grid-template-columns:minmax(0,1fr)}.lidgrid .sub{display:none}.lidlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lidlist li{padding:6px 10px}.lidlist li b{font-size:16px}.lidlist li.on{transform:none}.ringbox{height:min(42svh,380px)}.ring{width:min(220px,48vw);--r:calc(min(220px,48vw) * .78)}}
+@media(prefers-reduced-motion:reduce){.lidrail{height:auto}.lidstick{position:relative;top:0;height:auto;padding:64px 0}.tilt,.flip{transform:none;opacity:1}.js .rise{opacity:1;transform:none;transition:none}}
 /* cart drawer */
 #scrim{position:fixed;inset:0;background:rgba(13,48,54,.45);z-index:40;display:none}
 #cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(13,48,54,.2)}
@@ -163,10 +190,11 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 </style>
 </head>
 <body>
-<div class="banner starry">Free shipping on all orders of nothing. Which is all of them.</div>
+<script>document.documentElement.classList.add('js')</script>
+<div class="banner starry sky">Free shipping on all orders of nothing. Which is all of them.</div>
 <header><div class="wrap bar">
   <a class="brand" href="#top" id="top"><img src="space-air/space-air-logo.png" alt="Space Air Co." width="82" height="46"></a>
-  <nav aria-label="Store"><a href="#lids">Lids</a><a href="#harvest">Meet Greg</a><a href="#togo">To Go</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Store"><a href="#harvest">Meet Greg</a><a href="#lids">Lids</a><a href="#togo">To Go</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
   <button id="cartBtn" type="button" aria-controls="cart">Cart<span id="count">0</span></button>
 </div></header>
 
@@ -196,56 +224,60 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   </section>
 </main>
 
-<section class="sec"><div class="wrap">
-  <h2>Nothing compares to it. Literally.</h2>
-  <div class="feats">
-    <div class="feat"><b>0%</b><p>Air content. Independent labs confirm every jar is exactly as empty as advertised.</p></div>
-    <div class="feat"><b>100%</b><p>Authentic. If you can see anything in your jar, please contact us. It isn't ours.</p></div>
-    <div class="feat"><b>∞</b><p>Shelf life. Nothing can't go bad. We checked.</p></div>
-  </div>
-</div></section>
-
-<section class="sec alt" id="lids"><div class="wrap">
-  <h2>Every altitude gets its own lid.</h2>
-  <p class="sub">Same nothing inside. Different color on top, so you can tell your nothings apart.</p>
-  <div class="photo"><img src="space-air/sa-lineup.jpg" alt="Four Space Air jars with sage, blue, rust and lavender lids" loading="lazy" width="1600" height="900"></div>
-  <div class="lids">
-    <div><i style="background:var(--sage)"></i><p style="margin:0">Atmosphere<span>Geostationary</span></p></div>
-    <div><i style="background:var(--sky)"></i><p style="margin:0">Classic Vacuum<span>Edge of space</span></p></div>
-    <div><i style="background:var(--rust)"></i><p style="margin:0">Martian Reserve<span>Mars</span></p></div>
-    <div><i style="background:var(--lav)"></i><p style="margin:0">Nebula<span>The Moon</span></p></div>
-  </div>
-</div></section>
-
-<section class="sec starry" id="harvest"><div class="wrap split">
-  <div class="photo"><img src="space-air/sa-greg.jpg" alt="An astronaut on a spacewalk holding a Space Air jar above the Earth" loading="lazy" width="1600" height="900"></div>
+<section class="sec starry sky" id="harvest"><div class="wrap split">
+  <div class="photo tilt" data-tilt="1"><img src="space-air/sa-greg.jpg" alt="An astronaut on a spacewalk holding a Space Air jar above the Earth" loading="lazy" width="1600" height="900"></div>
   <div>
     <span class="tag">Meet Greg</span>
     <h2>How it's harvested</h2>
     <p>Every jar is collected by hand by our astronaut, Greg. Greg is very brave and extremely good at holding jars.</p>
     <ol class="steps">
-      <li><div><b>Go up</b><p>Greg rides a rocket 400 kilometers straight up.</p></div></li>
-      <li><div><b>Open jar</b><p>He unscrews the lid and lets the vacuum of space rush in. It doesn't rush. Nothing does.</p></div></li>
-      <li><div><b>Close jar</b><p>The lid goes back on, locking in that crisp, completely absent flavor.</p></div></li>
-      <li><div><b>Come down</b><p>Greg returns to Earth, where every jar is labeled by hand and gently dusted.</p></div></li>
+      <li class="rise"><div><b>Go up</b><p>Greg rides a rocket 400 kilometers straight up.</p></div></li>
+      <li class="rise"><div><b>Open jar</b><p>He unscrews the lid and lets the vacuum of space rush in. It doesn't rush. Nothing does.</p></div></li>
+      <li class="rise"><div><b>Close jar</b><p>The lid goes back on, locking in that crisp, completely absent flavor.</p></div></li>
+      <li class="rise"><div><b>Come down</b><p>Greg returns to Earth, where every jar is labeled by hand and gently dusted.</p></div></li>
     </ol>
   </div>
 </div></section>
 
+<section class="sec"><div class="wrap">
+  <h2>Nothing compares to it. Literally.</h2>
+  <div class="feats">
+    <div class="feat flip"><b>0%</b><p>Air content. Independent labs confirm every jar is exactly as empty as advertised.</p></div>
+    <div class="feat flip"><b>100%</b><p>Authentic. If you can see anything in your jar, please contact us. It isn't ours.</p></div>
+    <div class="feat flip"><b>∞</b><p>Shelf life. Nothing can't go bad. We checked.</p></div>
+  </div>
+</div></section>
+
+<section id="lids" class="lidsec alt"><div class="lidrail"><div class="lidstick"><div class="wrap lidgrid">
+  <div>
+    <h2>Every altitude gets its own lid.</h2>
+    <p class="sub">Same nothing inside. Different color on top, so you can tell your nothings apart. Keep scrolling to spin the shelf.</p>
+    <ul class="lidlist" id="lidlist">
+      <li data-i="0"><i style="background:var(--sky)"></i><span><b>Classic Vacuum</b>Edge of space</span></li>
+      <li data-i="1"><i style="background:var(--sage)"></i><span><b>Atmosphere</b>Geostationary</span></li>
+      <li data-i="2"><i style="background:var(--lav)"></i><span><b>Nebula</b>The Moon</span></li>
+      <li data-i="3"><i style="background:var(--rust)"></i><span><b>Martian Reserve</b>Mars</span></li>
+    </ul>
+  </div>
+  <div class="ringbox" aria-hidden="true"><div class="ring" id="ring">
+    <img src="space-air/sa-jar-sky.jpg" alt="" style="--i:0"><img src="space-air/sa-jar-sage.jpg" alt="" style="--i:1"><img src="space-air/sa-jar-lav.jpg" alt="" style="--i:2"><img src="space-air/sa-jar-rust.jpg" alt="" style="--i:3">
+  </div><div class="ringfloor"></div></div>
+</div></div></div></section>
+
 <section class="sec alt" id="occasions"><div class="wrap">
   <h2>Perfect for every occasion</h2>
   <div class="occ">
-    <div class="oc"><b>Birthdays</b><p>For the person who has everything. Now they have nothing, too.</p></div>
-    <div class="oc"><b>Funerals</b><p>Quiet, respectful and guaranteed not to say the wrong thing.</p></div>
-    <div class="oc"><b>Weddings</b><p>Something old, something new, something borrowed, something nothing.</p></div>
-    <div class="oc"><b>Graduations</b><p>Their future is wide open. So is space. Coincidence? Yes.</p></div>
-    <div class="oc"><b>Baby showers</b><p>Baby's first vacuum. Not the cleaning kind.</p></div>
-    <div class="oc"><b>Regifting</b><p>Nobody will ever know. There's nothing to know.</p></div>
+    <div class="oc rise"><b>Birthdays</b><p>For the person who has everything. Now they have nothing, too.</p></div>
+    <div class="oc rise"><b>Funerals</b><p>Quiet, respectful and guaranteed not to say the wrong thing.</p></div>
+    <div class="oc rise"><b>Weddings</b><p>Something old, something new, something borrowed, something nothing.</p></div>
+    <div class="oc rise"><b>Graduations</b><p>Their future is wide open. So is space. Coincidence? Yes.</p></div>
+    <div class="oc rise"><b>Baby showers</b><p>Baby's first vacuum. Not the cleaning kind.</p></div>
+    <div class="oc rise"><b>Regifting</b><p>Nobody will ever know. There's nothing to know.</p></div>
   </div>
 </div></section>
 
 <section class="sec" id="togo"><div class="wrap split rev">
-  <div class="photo"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
+  <div class="photo tilt" data-tilt="-1"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
   <div>
     <span class="tag">New</span>
     <h2>Space Air To Go</h2>
@@ -256,7 +288,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 </div></section>
 
 <section class="sec alt merch" id="merch"><div class="wrap split">
-  <div class="photo"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
+  <div class="photo tilt" data-tilt="1"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
   <div>
     <span class="tag">Merch</span>
     <h2>The Space Air Bottle</h2>
@@ -287,7 +319,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   <details><summary>When will my order arrive?</summary><p>It already has. Look around you. That's it.</p></details>
 </div></section>
 
-<footer class="starry"><div class="wrap">
+<footer class="starry sky"><div class="wrap">
   <div class="row">
     <div><img src="space-air/space-air-logo-light.png" alt="Space Air Co." width="125" height="70">Purveyors of fine nothing since today.</div>
     <div>Questions? <button class="link" type="button" id="greg">Contact Greg</button><br><span id="gregMsg" role="status"></span></div>
@@ -364,6 +396,50 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cart').classList.contains
 $('checkout').addEventListener('click',()=>{const n=cart.reduce((a,l)=>a+l.q,0);cart=[];renderCart();
   $('done').textContent=`Order complete! We charged you $0.00 for ${n} item${n>1?'s':''} of nothing. Nothing will ship in 3\u20135 business days.`});
 $('greg').addEventListener('click',()=>{$('gregMsg').textContent='Greg is currently in orbit. He will call you back in 6 to 8 months.'});
+
+// ---- motion ----
+// starfields with twinkling stars and meteors
+const starfield=host=>{
+  const cv=document.createElement('canvas');cv.className='stars';host.prepend(cv);const cx=cv.getContext('2d');
+  let W=0,H=0,stars=[],sparks=[],meteors=[],next=0,on=false;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+    stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6,s:.6+Math.random()*1.8}));
+    sparks=Array.from({length:Math.max(3,Math.round(W*H/90000))},()=>({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*7,p:Math.random()*6}))};
+  const spark=(x,y,r)=>{cx.beginPath();cx.moveTo(x,y-r);cx.quadraticCurveTo(x+r*.18,y-r*.18,x+r,y);cx.quadraticCurveTo(x+r*.18,y+r*.18,x,y+r);cx.quadraticCurveTo(x-r*.18,y+r*.18,x-r,y);cx.quadraticCurveTo(x-r*.18,y-r*.18,x,y-r);cx.fill()};
+  const draw=t=>{cx.clearRect(0,0,W,H);
+    for(const s of stars){cx.globalAlpha=.25+.75*Math.abs(Math.sin(t*.001*s.s+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
+    for(const s of sparks){cx.globalAlpha=.45+.55*Math.abs(Math.sin(t*.0007+s.p));cx.fillStyle='#EBB77D';spark(s.x,s.y,s.r*(.8+.2*Math.sin(t*.002+s.p)))}
+    if(!reduce&&t>next&&H>60){next=t+1800+Math.random()*3200;const fromLeft=Math.random()<.5;meteors.push({x:fromLeft?Math.random()*W*.5:W*.5+Math.random()*W*.5,y:Math.random()*H*.4,vx:(fromLeft?1:-1)*(6+Math.random()*5),vy:3+Math.random()*2.5,life:0,len:90+Math.random()*120})}
+    meteors=meteors.filter(m=>m.life<1&&m.x>-200&&m.x<W+200&&m.y<H+200);
+    for(const m of meteors){m.x+=m.vx;m.y+=m.vy;m.life+=.012;const k=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/k*m.len,ty=m.y-m.vy/k*m.len;
+      const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,'rgba(255,244,220,.95)');g.addColorStop(.3,'rgba(235,183,125,.55)');g.addColorStop(1,'rgba(235,183,125,0)');
+      cx.globalAlpha=1-m.life;cx.strokeStyle=g;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(tx,ty);cx.stroke();
+      cx.fillStyle='#fff';cx.beginPath();cx.arc(m.x,m.y,1.8,0,7);cx.fill()}
+    cx.globalAlpha=1};
+  const loop=t=>{if(!on)return;draw(t);requestAnimationFrame(loop)};
+  size();addEventListener('resize',size);draw(0);
+  if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}else if(!v)on=false}).observe(host);
+};
+document.querySelectorAll('.sky').forEach(starfield);
+
+// reveal on scroll, staggered
+const rises=[...document.querySelectorAll('.rise')];
+rises.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rise'));el.style.setProperty('--d',(sib.indexOf(el)*.09)+'s')});
+if(!reduce&&'IntersectionObserver' in window){const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});rises.forEach(el=>ro.observe(el))}else rises.forEach(el=>el.classList.add('in'));
+
+// scroll-driven 3D: tilting photos, flipping cards, spinning lid shelf
+const tilts=[...document.querySelectorAll('.tilt')],flips=[...document.querySelectorAll('.flip')],ring=$('ring'),rail=document.querySelector('.lidrail'),lis=[...document.querySelectorAll('#lidlist li')];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let tick=false;
+const frame=()=>{tick=false;const vh=innerHeight;
+  for(const el of tilts){const r=el.getBoundingClientRect(),p=clamp((vh-r.top)/(vh+r.height),0,1),d=+el.dataset.tilt||1,q=p-.5;
+    el.style.setProperty('--ry',(q*-26*d).toFixed(2)+'deg');el.style.setProperty('--rx',(q*10).toFixed(2)+'deg');el.style.setProperty('--ty',(q*-40).toFixed(1)+'px');el.style.setProperty('--sc',(1-Math.abs(q)*.08).toFixed(3))}
+  for(const el of flips){const r=el.getBoundingClientRect(),p=clamp((vh-r.top)/(vh*.55),0,1);el.style.setProperty('--fx',((1-p)*70).toFixed(1)+'deg');el.style.setProperty('--fo',(.2+p*.8).toFixed(2))}
+  if(ring&&rail){const r=rail.getBoundingClientRect(),span=rail.offsetHeight-vh,p=span>0?clamp(-r.top/span,0,1):0;ring.style.setProperty('--a',(-p*270).toFixed(1)+'deg');
+    const act=Math.round(p*3);lis.forEach((li,i)=>li.classList.toggle('on',i===act))}};
+const ask=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+if(!reduce){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame()}else lis[0]&&lis[0].classList.add('on');
+
 showPrice();renderCart();
 }
 </script>
