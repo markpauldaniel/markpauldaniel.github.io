@@ -147,23 +147,44 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 .js .rise.in{opacity:1;transform:none}
 .oc{transform-style:preserve-3d}
 .oc.in:hover{transform:perspective(700px) rotateX(6deg) rotateY(-6deg) translateY(-4px)}
-.lidsec{background:var(--cream)}
-.lidrail{height:300vh}
-.lidstick{position:sticky;top:68px;height:calc(100svh - 68px);display:grid;align-items:center;overflow:hidden}
-.lidgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
-.lidgrid h2{font-size:clamp(32px,4vw,52px);margin-bottom:14px}
-.lidlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
-.lidlist li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid transparent;transition:background .3s,border-color .3s,transform .3s}
-.lidlist li i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(13,48,54,.2)}
-.lidlist li b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
-.lidlist li span{color:var(--mut);font-size:14px}
-.lidlist li.on{background:#fff;border-color:var(--ink);transform:translateX(8px)}
-.ringbox{position:relative;perspective:1300px;height:min(60svh,520px);display:grid;place-items:center}
-.ring{position:relative;width:min(300px,52vw);aspect-ratio:1;transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg));--r:calc(min(300px,52vw) * .78)}
-.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;transform:rotateY(calc(var(--i) * 90deg)) translateZ(var(--r));box-shadow:0 24px 40px rgba(13,48,54,.22)}
+.lidgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lidlist{display:grid;gap:10px;margin-top:8px}
+.lidlist button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;transition:border-color .3s,transform .3s}
+.lidlist button:hover{border-color:rgba(13,48,54,.4)}
+.lidlist button[aria-pressed=true]{border-color:var(--ink);transform:translateX(8px)}
+.lidlist button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lidlist i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(13,48,54,.2)}
+.lidlist b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.lidlist span{color:var(--mut);font-size:14px}
+.ringbox{position:relative;perspective:1300px;height:min(56svh,480px);display:grid;place-items:center}
+.ring{position:relative;width:min(300px,52vw);aspect-ratio:1;transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg));transition:transform 1s cubic-bezier(.2,.8,.2,1);--r:calc(min(300px,52vw) * .78)}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;transform:rotateY(calc(var(--i) * 90deg)) translateZ(var(--r));box-shadow:0 24px 40px rgba(13,48,54,.22);cursor:pointer}
 .ringfloor{position:absolute;bottom:2%;left:15%;right:15%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,48,54,.22),transparent)}
-@media(max-width:900px){.lidgrid{grid-template-columns:minmax(0,1fr)}.lidgrid .sub{display:none}.lidlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lidlist li{padding:6px 10px}.lidlist li b{font-size:16px}.lidlist li.on{transform:none}.ringbox{height:min(42svh,380px)}.ring{width:min(220px,48vw);--r:calc(min(220px,48vw) * .78)}}
-@media(prefers-reduced-motion:reduce){.lidrail{height:auto}.lidstick{position:relative;top:0;height:auto;padding:64px 0}.tilt,.flip{transform:none;opacity:1}.js .rise{opacity:1;transform:none;transition:none}}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mcard{background:var(--cream);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mcard .photo{border-radius:0}
+.mcard .photo img{aspect-ratio:16/9;object-fit:cover}
+.mbody{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.mbody h3{font-size:28px;margin-bottom:8px}
+.mbody p{margin:0 0 16px;color:var(--mut)}
+.mbody .tag{align-self:flex-start}
+.mbuy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mprice{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px}
+.apparel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ap{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ap img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ap .mbody h3{font-size:24px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.sizes label{position:relative}
+.sizes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sizes span{display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border:2px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;background:var(--cream)}
+.sizes input:checked+span{border-color:var(--ink);background:#fff}
+.sizes input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.added{min-height:1.4em;margin:8px 0 0;font-weight:600;font-size:14px}
+@media(max-width:900px){.lidgrid{grid-template-columns:minmax(0,1fr)}.lidlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lidlist button{padding:8px 10px}.lidlist b{font-size:16px}.lidlist button[aria-pressed=true]{transform:none}.ringbox{height:min(42svh,380px)}.ring{width:min(220px,48vw);--r:calc(min(220px,48vw) * .78)}.more,.apparel{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:900px){.apparel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ring{transition:none}.tilt,.flip{transform:none;opacity:1}.js .rise{opacity:1;transform:none;transition:none}}
 /* cart drawer */
 #scrim{position:fixed;inset:0;background:rgba(13,48,54,.45);z-index:40;display:none}
 #cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(13,48,54,.2)}
@@ -194,7 +215,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 <div class="banner starry sky">Free shipping on all orders of nothing. Which is all of them.</div>
 <header><div class="wrap bar">
   <a class="brand" href="#top" id="top"><img src="space-air/space-air-logo.png" alt="Space Air Co." width="82" height="46"></a>
-  <nav aria-label="Store"><a href="#harvest">Meet Greg</a><a href="#lids">Lids</a><a href="#togo">To Go</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Store"><a href="#harvest">Meet Greg</a><a href="#lids">Lids</a><a href="#more">More</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
   <button id="cartBtn" type="button" aria-controls="cart">Cart<span id="count">0</span></button>
 </div></header>
 
@@ -248,21 +269,21 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   </div>
 </div></section>
 
-<section id="lids" class="lidsec alt"><div class="lidrail"><div class="lidstick"><div class="wrap lidgrid">
+<section id="lids" class="sec alt lidsec"><div class="wrap lidgrid">
   <div>
     <h2>Every altitude gets its own lid.</h2>
-    <p class="sub">Same nothing inside. Different color on top, so you can tell your nothings apart. Keep scrolling to spin the shelf.</p>
-    <ul class="lidlist" id="lidlist">
-      <li data-i="0"><i style="background:var(--sky)"></i><span><b>Classic Vacuum</b>Edge of space</span></li>
-      <li data-i="1"><i style="background:var(--sage)"></i><span><b>Atmosphere</b>Geostationary</span></li>
-      <li data-i="2"><i style="background:var(--lav)"></i><span><b>Nebula</b>The Moon</span></li>
-      <li data-i="3"><i style="background:var(--rust)"></i><span><b>Martian Reserve</b>Mars</span></li>
-    </ul>
+    <p class="sub">Same nothing inside. Different color on top, so you can tell your nothings apart. Pick one to bring it to the front.</p>
+    <div class="lidlist" id="lidlist" role="group" aria-label="Lid colors">
+      <button type="button" data-i="0" aria-pressed="true"><i style="background:var(--sky)"></i><span><b>Classic Vacuum</b>Edge of space</span></button>
+      <button type="button" data-i="1" aria-pressed="false"><i style="background:var(--sage)"></i><span><b>Atmosphere</b>Geostationary</span></button>
+      <button type="button" data-i="2" aria-pressed="false"><i style="background:var(--lav)"></i><span><b>Nebula</b>The Moon</span></button>
+      <button type="button" data-i="3" aria-pressed="false"><i style="background:var(--rust)"></i><span><b>Martian Reserve</b>Mars</span></button>
+    </div>
   </div>
-  <div class="ringbox" aria-hidden="true"><div class="ring" id="ring">
-    <img src="space-air/sa-jar-sky.jpg" alt="" style="--i:0"><img src="space-air/sa-jar-sage.jpg" alt="" style="--i:1"><img src="space-air/sa-jar-lav.jpg" alt="" style="--i:2"><img src="space-air/sa-jar-rust.jpg" alt="" style="--i:3">
+  <div class="ringbox"><div class="ring" id="ring">
+    <img src="space-air/sa-jar-sky.jpg" alt="Classic Vacuum jar with a dusty blue lid" style="--i:0" data-i="0"><img src="space-air/sa-jar-sage.jpg" alt="Atmosphere jar with a sage lid" style="--i:1" data-i="1"><img src="space-air/sa-jar-lav.jpg" alt="Nebula jar with a lavender lid" style="--i:2" data-i="2"><img src="space-air/sa-jar-rust.jpg" alt="Martian Reserve jar with a rust lid" style="--i:3" data-i="3">
   </div><div class="ringfloor"></div></div>
-</div></div></div></section>
+</div></section>
 
 <section class="sec alt" id="occasions"><div class="wrap">
   <h2>Perfect for every occasion</h2>
@@ -276,26 +297,35 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   </div>
 </div></section>
 
-<section class="sec" id="togo"><div class="wrap split rev">
-  <div class="photo tilt" data-tilt="-1"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
-  <div>
-    <span class="tag">New</span>
-    <h2>Space Air To Go</h2>
-    <p>The same great nothing, now in a carton. Perfect for backyard hangs, long commutes and anyone who needs nothing on the move.</p>
-    <p>Comes with a little spout you should never, ever open.</p>
-    <button class="btn or" type="button" id="addCarton">Add a carton · $12.99</button>
+<section class="sec" id="more"><div class="wrap">
+  <h2>More from Space Air</h2>
+  <p class="sub">Same great nothing, in more shapes.</p>
+  <div class="more">
+    <article class="mcard">
+      <div class="photo"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
+      <div class="mbody">
+        <span class="tag">New</span>
+        <h3>Space Air To Go</h3>
+        <p>The same great nothing, now in a carton. Perfect for backyard hangs, long commutes and anyone who needs nothing on the move. Comes with a little spout you should never, ever open.</p>
+        <div class="mbuy"><span class="mprice">$12.99</span><button class="btn or" type="button" id="addCarton">Add to cart</button></div>
+      </div>
+    </article>
+    <article class="mcard">
+      <div class="photo"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
+      <div class="mbody">
+        <h3>The Space Air Bottle</h3>
+        <p>Double-walled, vacuum-insulated stainless steel. Keeps nothing cold for 24 hours and nothing hot for 12.</p>
+        <fieldset><legend>Color</legend><div class="opts" id="bcolor"></div></fieldset>
+        <div class="mbuy"><span class="mprice">$34.99</span><button class="btn or" type="button" id="addBottle">Add to cart</button></div>
+      </div>
+    </article>
   </div>
 </div></section>
 
-<section class="sec alt merch" id="merch"><div class="wrap split">
-  <div class="photo tilt" data-tilt="1"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
-  <div>
-    <span class="tag">Merch</span>
-    <h2>The Space Air Bottle</h2>
-    <p>Double-walled, vacuum-insulated stainless steel. Keeps nothing cold for 24 hours and nothing hot for 12.</p>
-    <fieldset><legend>Color</legend><div class="opts" id="bcolor"></div></fieldset>
-    <button class="btn or" type="button" id="addBottle">Add bottle · $34.99</button>
-  </div>
+<section class="sec alt" id="merch"><div class="wrap">
+  <h2>Merch</h2>
+  <p class="sub">Wear your support for nothing. Unlike our jars, these actually contain something: cotton.</p>
+  <div class="apparel" id="apparel"></div>
 </div></section>
 
 <section class="sec" id="reviews"><div class="wrap">
@@ -347,6 +377,8 @@ const sizes=[['Pint','16 oz of nothing',0],['Quart','32 oz of nothing',20],['Fam
 const alts=[['Edge of Space','100 km · Classic Vacuum lid',-10,'#A8C6D6','sa-jar-sky'],['Low Earth Orbit','400 km · Original lid',0,'#0D3036','sa-jar-teal'],['Geostationary','35,786 km · Atmosphere lid',150,'#9FB4A2','sa-jar-sage'],['The Moon','Technically still nothing · Nebula lid',400,'#C5B9CD','sa-jar-lav'],['Martian Reserve','225 million km, give or take · Mars lid',650,'#C86D51','sa-jar-rust']];
 const addons=[['Gift wrap','Wrapped in a premium layer of more nothing',4.99],['Certificate of authenticity','Hand-signed by Greg, mostly',9.99],['Protection plan','Covers accidental loss of contents',14.99],['Engraved lid','Your name, next to nothing',7.99],['Emotional support jar','A second, smaller jar to keep it company',12.99]];
 const bcolors=[['Deep Void Teal','#0D3036'],['Sage','#9FB4A2'],['Mars Rust','#C86D51'],['Nebula Lavender','#C5B9CD']];
+const apparel=[['The A Long Sleeve','sa-longsleeve',38,'Deep Void Teal, with a small A on the chest for people who like their nothing understated.'],['The Big A Tee','sa-tee',32,'Sage, with one very large A. It stands for Air. Or Astronaut. Or Awesome. We are not telling.'],['The Space Air Hoodie','sa-hoodie',64,'Heavyweight cream fleece with the full wordmark. Fully breathable, unlike our product.']];
+const SIZES=['XS','S','M','L','XL','XXL'];
 const mk=(id,list,name,def)=>{$(id).innerHTML=list.map((o,i)=>`<label><input type="radio" name="${name}" value="${i}"${i===def?' checked':''}><span class="o"><span>${o[3]||(id==='bcolor')?`<b class="dot" style="background:${o[3]||o[1]}"></b>`:''}${esc(o[0])}</span>${id==='bcolor'?'':`<i>${esc(o[1])}</i>`}</span></label>`).join('')};
 mk('size',sizes,'size',0);mk('alt',alts,'alt',1);mk('bcolor',bcolors,'bcolor',0);
 $('adds').innerHTML=addons.map((a,i)=>`<label><input type="checkbox" value="${i}"><span><b>${esc(a[0])}</b><i>${esc(a[1])}</i></span><em>+${money(a[2])}</em></label>`).join('');
@@ -428,18 +460,26 @@ rises.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classLis
 if(!reduce&&'IntersectionObserver' in window){const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});rises.forEach(el=>ro.observe(el))}else rises.forEach(el=>el.classList.add('in'));
 
 // scroll-driven 3D: tilting photos, flipping cards, spinning lid shelf
-const tilts=[...document.querySelectorAll('.tilt')],flips=[...document.querySelectorAll('.flip')],ring=$('ring'),rail=document.querySelector('.lidrail'),lis=[...document.querySelectorAll('#lidlist li')];
+const tilts=[...document.querySelectorAll('.tilt')],flips=[...document.querySelectorAll('.flip')];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let tick=false;
 const frame=()=>{tick=false;const vh=innerHeight;
   for(const el of tilts){const r=el.getBoundingClientRect(),p=clamp((vh-r.top)/(vh+r.height),0,1),d=+el.dataset.tilt||1,q=p-.5;
     el.style.setProperty('--ry',(q*-26*d).toFixed(2)+'deg');el.style.setProperty('--rx',(q*10).toFixed(2)+'deg');el.style.setProperty('--ty',(q*-40).toFixed(1)+'px');el.style.setProperty('--sc',(1-Math.abs(q)*.08).toFixed(3))}
   for(const el of flips){const r=el.getBoundingClientRect(),p=clamp((vh-r.top)/(vh*.55),0,1);el.style.setProperty('--fx',((1-p)*70).toFixed(1)+'deg');el.style.setProperty('--fo',(.2+p*.8).toFixed(2))}
-  if(ring&&rail){const r=rail.getBoundingClientRect(),span=rail.offsetHeight-vh,p=span>0?clamp(-r.top/span,0,1):0;ring.style.setProperty('--a',(-p*270).toFixed(1)+'deg');
-    const act=Math.round(p*3);lis.forEach((li,i)=>li.classList.toggle('on',i===act))}};
+};
 const ask=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
-if(!reduce){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame()}else lis[0]&&lis[0].classList.add('on');
+if(!reduce){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame()}
 
+// lid shelf: click a lid (or a jar) to turn it to the front, the short way round
+{const ring=$('ring'),btns=[...document.querySelectorAll('#lidlist button')];let cur=0,ang=0;
+ const go=i=>{let d=((i-cur)%4+4)%4;if(d===3)d=-1;ang-=d*90;cur=i;ring.style.setProperty('--a',ang+'deg');btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+ btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+ ring.addEventListener('click',e=>{const im=e.target.closest('img');if(im)go(+im.dataset.i===cur?(cur+1)%4:+im.dataset.i)})}
+
+$('apparel').innerHTML=apparel.map((a,i)=>`<article class="ap"><img src="${IMG}${a[1]}.jpg" alt="Someone wearing ${esc(a[0])}" loading="lazy" width="900" height="1200"><div class="mbody"><h3>${esc(a[0])}</h3><p>${esc(a[3])}</p><fieldset><legend class="sr">Size</legend><div class="sizes">${SIZES.map((z,k)=>`<label><input type="radio" name="sz${i}" value="${z}"${z==='M'?' checked':''}><span>${z}</span></label>`).join('')}</div></fieldset><div class="mbuy"><span class="mprice">${money(a[2])}</span><button class="btn or" type="button" data-ap="${i}">Add to cart</button></div><p class="added" role="status"></p></div></article>`).join('');
+$('apparel').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;const i=+b.dataset.ap,a=apparel[i],z=document.querySelector(`input[name=sz${i}]:checked`).value;
+  addLine(a[0],'Size '+z,a[1],a[2],1);b.closest('.mbody').querySelector('.added').textContent=z==='XXL'?'Added in XXL. Roomy, like space.':'Added to cart in size '+z+'.'});
 showPrice();renderCart();
 }
 </script>
