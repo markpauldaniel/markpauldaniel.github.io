@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Air Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* palette: Deep Void Teal #0D3036, Starlight Peach #EBB77D, Pure Space White, Alabaster #F8F4EC, Sage #9FB4A2, Dusty Sky #A8C6D6, Mars Rust #C86D51, Nebula Lavender #C5B9CD
+   VOICE a deadpan luxury goods store, completely serious about selling nothing
+   IDEA the product page of a premium lifestyle brand, for jars of air collected in space
+   PICTURE Mark's product photography: the jar on stone, a lid per altitude, Greg on a spacewalk, the carton, the bottles
+   TYPE the Space Air wordmark; Fraunces 800 headings + Inter
+   LAYOUT laptop: gallery left, buy box right, then alternating photo bands; phone: everything stacked, gallery first */
+:root{color-scheme:light;--bg:#FFFFFF;--cream:#F8F4EC;--ink:#0D3036;--mut:#4d6a6e;--night:#0D3036;--or:#EBB77D;--sage:#9FB4A2;--sky:#A8C6D6;--rust:#C86D51;--lav:#C5B9CD;--line:rgba(13,48,54,.13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.04;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.or{background:var(--or);border-color:var(--or);color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.starry{background:var(--night) url(space-air/sa-sky.jpg) center/cover;color:var(--cream)}
+/* top */
+.banner{text-align:center;font-size:14px;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand img{height:46px;width:auto}
+nav{display:flex;align-items:center;gap:2px}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:999px}
+nav a:hover{background:rgba(13,48,54,.06)}
+#cartBtn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+#count{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--or);font-size:13px;margin-left:6px;padding:0 6px}
+.back{font-size:14px;color:var(--mut);text-decoration:none;display:inline-block;padding:14px 0 0}
+.back:hover{color:var(--ink)}
+/* product */
+.product{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:16px 0 clamp(48px,7vw,96px)}
+.gallery{position:sticky;top:86px}
+.main{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--cream);cursor:pointer}
+.main>img{width:100%;height:100%;object-fit:cover;transition:opacity .25s;transform-origin:50% 88%}
+.main.shake>img{animation:shake .6s}
+.tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:var(--or);color:var(--ink);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(13,48,54,.25);white-space:nowrap;pointer-events:none;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translateX(-50%)}76%{transform:translateX(-50%) rotate(-3deg)}82%{transform:translateX(-50%) rotate(3deg)}88%{transform:translateX(-50%) rotate(-2deg)}}
+.main:hover .tip{background:#f3c895}
+.gbtns{margin-top:12px}
+.gbtns .btn{width:100%}
+@keyframes shake{0%,100%{transform:scale(1.06)}15%{transform:scale(1.06) rotate(-3deg)}35%{transform:scale(1.06) rotate(3deg)}55%{transform:scale(1.06) rotate(-2deg)}75%{transform:scale(1.06) rotate(1.5deg)}}
+.say{position:absolute;left:50%;top:7%;transform:translateX(-50%);background:var(--ink);color:var(--cream);font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.say.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.crumb{font-size:14px;color:var(--mut)}
+.info h1{font-size:clamp(40px,5vw,62px);margin:8px 0 10px}
+.rating{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);flex-wrap:wrap}
+.rating b{color:var(--or);letter-spacing:2px;font-size:18px}
+.price{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(30px,3vw,40px);margin:18px 0 4px;font-variant-numeric:tabular-nums}
+.price small{font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:var(--mut);margin-left:8px}
+.lede{font-size:18px;margin:12px 0 22px;max-width:46ch}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opts .o{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 16px;border:2px solid var(--line);border-radius:14px;background:var(--cream);font-weight:600;font-size:15px;line-height:1.25}
+.opts .o i{font-style:normal;font-weight:400;font-size:13px;color:var(--mut)}
+.opts input:checked+.o{border-color:var(--ink);background:#fff}
+.opts input:focus-visible+.o{outline:3px solid var(--or);outline-offset:2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(13,48,54,.25)}
+.adds{display:grid;gap:8px}
+.adds label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--cream);cursor:pointer}
+.adds label:has(input:checked){border-color:var(--ink);background:#fff}
+.adds input{width:20px;height:20px;accent-color:var(--ink)}
+.adds b{display:block;font-size:15px}
+.adds i{font-style:normal;font-size:13px;color:var(--mut)}
+.adds em{font-style:normal;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.buy{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--cream)}
+.qty button{width:46px;height:48px;border:0;background:transparent;font:600 20px Inter,sans-serif;cursor:pointer;color:var(--ink);border-radius:999px}
+.qty output{min-width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+#note{min-height:1.6em;margin:12px 0 0;font-weight:600}
+.perks{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:15px;color:var(--mut)}
+.perks li::before{content:"✦";color:var(--or);margin-right:10px}
+/* sections */
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec.alt{background:var(--cream)}
+.sec h2{font-size:clamp(32px,4vw,52px);margin-bottom:14px;max-width:22ch}
+.sec .sub{font-size:18px;color:var(--mut);max-width:56ch;margin:0 0 28px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{background:var(--cream);border-radius:18px;padding:26px}
+.feat b{display:block;font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1;margin-bottom:10px}
+.feat p{margin:0;color:var(--mut)}
+.photo{border-radius:22px;overflow:hidden}
+.photo img{width:100%;height:auto}
+.lids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.lids div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.lids div span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.lids i{width:18px;height:18px;border-radius:50%;flex:none}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.split.rev .photo{order:2}
+.split h2{margin-bottom:14px}
+.split p{font-size:18px;margin:0 0 16px;max-width:48ch}
+.tag{display:inline-block;background:var(--or);color:var(--ink);font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.starry .split p,.starry .sub{color:#cfe0de}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:var(--ink);font-weight:700}
+.steps b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.steps p{margin:2px 0 0;font-size:16px;color:#cfe0de}
+.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.oc{border-radius:18px;padding:24px}
+.oc:nth-child(1){background:var(--or)}.oc:nth-child(2){background:var(--sage)}.oc:nth-child(3){background:var(--sky)}.oc:nth-child(4){background:var(--lav)}.oc:nth-child(5){background:var(--rust);color:#fff}.oc:nth-child(6){background:#fff}
+.oc b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;margin-bottom:6px}
+.oc p{margin:0}
+.merch .opts{margin:6px 0 16px}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev{background:#fff;border-radius:18px;padding:24px}
+.rev .st{color:var(--or);letter-spacing:2px}
+.rev p{margin:10px 0 12px;font-size:17px}
+.rev cite{font-style:normal;font-weight:600}
+.rev cite span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--mut);max-width:70ch}
+footer{padding:56px 0 36px;font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer img{height:70px;width:auto;margin-bottom:10px}
+footer button.link{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid var(--or)}
+footer button.link:focus-visible{outline:3px solid var(--or)}
+.legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(248,244,236,.2);max-width:70ch;color:#cfe0de}
+/* cart drawer */
+#scrim{position:fixed;inset:0;background:rgba(13,48,54,.45);z-index:40;display:none}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(13,48,54,.2)}
+#cart.open{transform:none}
+#cart .head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+#cart .head h2{font-size:24px}
+#cart .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+#lines{flex:1;overflow:auto;padding:8px 20px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--cream)}
+.line b{display:block}
+.line span{font-size:13px;color:var(--mut)}
+.line .amt{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line .rm{all:unset;cursor:pointer;font-size:13px;color:var(--mut);text-decoration:underline}
+.empty{color:var(--mut);padding:20px 0}
+.sum{padding:16px 20px 22px;border-top:1px solid var(--line)}
+.sum .tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;margin-bottom:4px}
+.sum .sm{font-size:13px;color:var(--mut);margin:0 0 14px}
+.sum .btn{width:100%}
+#done{margin:12px 0 0;font-weight:600;min-height:1.4em}
+@media(max-width:900px){.product,.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev .photo{order:0}.gallery{position:relative;top:0}.feats,.reviews,.occ{grid-template-columns:minmax(0,1fr)}.lids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a{display:none}.brand img{height:38px}.say{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.main.shake>img,.tip{animation:none}#cart{transition:none}}
+</style>
+</head>
+<body>
+<div class="banner starry">Free shipping on all orders of nothing. Which is all of them.</div>
+<header><div class="wrap bar">
+  <a class="brand" href="#top" id="top"><img src="space-air/space-air-logo.png" alt="Space Air Co." width="82" height="46"></a>
+  <nav aria-label="Store"><a href="#lids">Lids</a><a href="#harvest">Meet Greg</a><a href="#togo">To Go</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
+  <button id="cartBtn" type="button" aria-controls="cart">Cart<span id="count">0</span></button>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="index.html#work">← Back to markpauldaniel.com</a>
+  <section class="product">
+    <div class="gallery">
+      <div class="main" id="main" role="button" tabindex="0" aria-label="The jar. Click to give it a shake."><img id="mainImg" src="space-air/sa-jar-teal.jpg" alt="An empty Space Air jar with a teal lid on a stone pedestal" width="900" height="900"><div class="say" id="say" aria-live="polite"></div><span class="tip" id="tip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 4l-2 2M18 4l2 2M12 2v3M8 21l8-0M7 9h10l-1 10H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Click the jar to give it a shake</span></div>
+      <div class="gbtns"><a class="btn" href="#lids">See other styles ↓</a></div>
+    </div>
+    <div class="info">
+      <div class="crumb">Shop › Atmospheres › Extraterrestrial</div>
+      <h1>Space Air, Original</h1>
+      <div class="rating"><b>★★★★★</b> 4.9 from 6 deeply satisfied customers and objects</div>
+      <div class="price"><span id="price">$49.99</span><small>per jar</small></div>
+      <p class="lede">Hand-harvested above the Earth by our astronaut and sealed in glass at the peak of freshness. Each jar holds the purest air space has to offer, which is none.</p>
+      <fieldset><legend>Jar size</legend><div class="opts" id="size"></div></fieldset>
+      <fieldset><legend>Harvest altitude</legend><div class="opts" id="alt"></div></fieldset>
+      <fieldset><legend>Add-ons</legend><div class="adds" id="adds"></div></fieldset>
+      <div class="buy">
+        <div class="qty" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="plus" aria-label="One more">+</button></div>
+        <button class="btn or" type="button" id="add">Add to cart</button>
+      </div>
+      <p id="note" role="status"></p>
+      <ul class="perks"><li>0 calories, 0 carbs, 0 anything</li><li>Allergen free. Also everything free.</li><li>Ships in 3–5 business days. Arrives in 0.</li></ul>
+    </div>
+  </section>
+</main>
+
+<section class="sec"><div class="wrap">
+  <h2>Nothing compares to it. Literally.</h2>
+  <div class="feats">
+    <div class="feat"><b>0%</b><p>Air content. Independent labs confirm every jar is exactly as empty as advertised.</p></div>
+    <div class="feat"><b>100%</b><p>Authentic. If you can see anything in your jar, please contact us. It isn't ours.</p></div>
+    <div class="feat"><b>∞</b><p>Shelf life. Nothing can't go bad. We checked.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="lids"><div class="wrap">
+  <h2>Every altitude gets its own lid.</h2>
+  <p class="sub">Same nothing inside. Different color on top, so you can tell your nothings apart.</p>
+  <div class="photo"><img src="space-air/sa-lineup.jpg" alt="Four Space Air jars with sage, blue, rust and lavender lids" loading="lazy" width="1600" height="900"></div>
+  <div class="lids">
+    <div><i style="background:var(--sage)"></i><p style="margin:0">Atmosphere<span>Geostationary</span></p></div>
+    <div><i style="background:var(--sky)"></i><p style="margin:0">Classic Vacuum<span>Edge of space</span></p></div>
+    <div><i style="background:var(--rust)"></i><p style="margin:0">Martian Reserve<span>Mars</span></p></div>
+    <div><i style="background:var(--lav)"></i><p style="margin:0">Nebula<span>The Moon</span></p></div>
+  </div>
+</div></section>
+
+<section class="sec starry" id="harvest"><div class="wrap split">
+  <div class="photo"><img src="space-air/sa-greg.jpg" alt="An astronaut on a spacewalk holding a Space Air jar above the Earth" loading="lazy" width="1600" height="900"></div>
+  <div>
+    <span class="tag">Meet Greg</span>
+    <h2>How it's harvested</h2>
+    <p>Every jar is collected by hand by our astronaut, Greg. Greg is very brave and extremely good at holding jars.</p>
+    <ol class="steps">
+      <li><div><b>Go up</b><p>Greg rides a rocket 400 kilometers straight up.</p></div></li>
+      <li><div><b>Open jar</b><p>He unscrews the lid and lets the vacuum of space rush in. It doesn't rush. Nothing does.</p></div></li>
+      <li><div><b>Close jar</b><p>The lid goes back on, locking in that crisp, completely absent flavor.</p></div></li>
+      <li><div><b>Come down</b><p>Greg returns to Earth, where every jar is labeled by hand and gently dusted.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec alt" id="occasions"><div class="wrap">
+  <h2>Perfect for every occasion</h2>
+  <div class="occ">
+    <div class="oc"><b>Birthdays</b><p>For the person who has everything. Now they have nothing, too.</p></div>
+    <div class="oc"><b>Funerals</b><p>Quiet, respectful and guaranteed not to say the wrong thing.</p></div>
+    <div class="oc"><b>Weddings</b><p>Something old, something new, something borrowed, something nothing.</p></div>
+    <div class="oc"><b>Graduations</b><p>Their future is wide open. So is space. Coincidence? Yes.</p></div>
+    <div class="oc"><b>Baby showers</b><p>Baby's first vacuum. Not the cleaning kind.</p></div>
+    <div class="oc"><b>Regifting</b><p>Nobody will ever know. There's nothing to know.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="togo"><div class="wrap split rev">
+  <div class="photo"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
+  <div>
+    <span class="tag">New</span>
+    <h2>Space Air To Go</h2>
+    <p>The same great nothing, now in a carton. Perfect for backyard hangs, long commutes and anyone who needs nothing on the move.</p>
+    <p>Comes with a little spout you should never, ever open.</p>
+    <button class="btn or" type="button" id="addCarton">Add a carton · $12.99</button>
+  </div>
+</div></section>
+
+<section class="sec alt merch" id="merch"><div class="wrap split">
+  <div class="photo"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
+  <div>
+    <span class="tag">Merch</span>
+    <h2>The Space Air Bottle</h2>
+    <p>Double-walled, vacuum-insulated stainless steel. Keeps nothing cold for 24 hours and nothing hot for 12.</p>
+    <fieldset><legend>Color</legend><div class="opts" id="bcolor"></div></fieldset>
+    <button class="btn or" type="button" id="addBottle">Add bottle · $34.99</button>
+  </div>
+</div></section>
+
+<section class="sec" id="reviews"><div class="wrap">
+  <h2>What our customers are saying</h2>
+  <div class="reviews">
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Finally, something as quiet as me. We sit together for hours.”</p><cite>A pet rock<span>Verified owner</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Bought this for my dog and he absolutely loves it. He has not stopped staring at it since Tuesday.”</p><cite>A dog owner<span>The dog declined to comment</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“We have a problem. We can’t stop opening them.”</p><cite>Houston<span>Ground control</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Bought three. They’re my favorite thing I can’t see, after myself.”</p><cite>Someone’s imaginary friend<span>Verified, probably</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Gave one at my uncle’s retirement party. He held it up and said ‘what is this.’ Best night of my life.”</p><cite>A nephew<span>Verified gifter</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★☆</div><p>“Took off one star because I opened it to check and now it’s just a jar.”</p><cite>A cautionary tale<span>Former owner of space air</span></cite></div>
+  </div>
+</div></section>
+
+<section class="sec alt faq" id="faq"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is the jar empty?</summary><p>The jar is full of space. Space is empty. We'll let you do the math.</p></details>
+  <details><summary>Isn't there no air in space?</summary><p>Correct. That is why it is so rare, and why we charge what we charge.</p></details>
+  <details><summary>What happens if I open it?</summary><p>Space gets out, and Earth air gets in. You now own a regular jar. We do not offer refunds on regular jars.</p></details>
+  <details><summary>Can I breathe it?</summary><p>Please don't try to breathe space air. Please also don't try to breathe actual space.</p></details>
+  <details><summary>When will my order arrive?</summary><p>It already has. Look around you. That's it.</p></details>
+</div></section>
+
+<footer class="starry"><div class="wrap">
+  <div class="row">
+    <div><img src="space-air/space-air-logo-light.png" alt="Space Air Co." width="125" height="70">Purveyors of fine nothing since today.</div>
+    <div>Questions? <button class="link" type="button" id="greg">Contact Greg</button><br><span id="gregMsg" role="status"></span></div>
+    <div><a href="index.html#work">← Back to markpauldaniel.com</a></div>
+  </div>
+  <p class="legal">Space Air Co. is a joke by Mark Paul Daniel. Nothing here is for sale, no money changes hands, nothing will ship, and space is still a vacuum. Greg is also not real. Sorry, Greg.</p>
+</div></footer>
+
+<div id="scrim"></div>
+<aside id="cart" aria-label="Your cart" aria-hidden="true">
+  <div class="head"><h2>Your cart</h2><button class="x" type="button" id="closeCart" aria-label="Close cart">×</button></div>
+  <div id="lines"></div>
+  <div class="sum"><div class="tot"><span>Total</span><span id="total">$0.00</span></div><p class="sm">Contents: nothing. Taxes: also nothing.</p><button class="btn or" type="button" id="checkout">Check out</button><p id="done" role="status"></p></div>
+</aside>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const IMG='space-air/';
+
+const sizes=[['Pint','16 oz of nothing',0],['Quart','32 oz of nothing',20],['Family Size Vacuum','Feeds 4 to 6 nobodies',60]];
+const alts=[['Edge of Space','100 km · Classic Vacuum lid',-10,'#A8C6D6','sa-jar-sky'],['Low Earth Orbit','400 km · Original lid',0,'#0D3036','sa-jar-teal'],['Geostationary','35,786 km · Atmosphere lid',150,'#9FB4A2','sa-jar-sage'],['The Moon','Technically still nothing · Nebula lid',400,'#C5B9CD','sa-jar-lav'],['Martian Reserve','225 million km, give or take · Mars lid',650,'#C86D51','sa-jar-rust']];
+const addons=[['Gift wrap','Wrapped in a premium layer of more nothing',4.99],['Certificate of authenticity','Hand-signed by Greg, mostly',9.99],['Protection plan','Covers accidental loss of contents',14.99],['Engraved lid','Your name, next to nothing',7.99],['Emotional support jar','A second, smaller jar to keep it company',12.99]];
+const bcolors=[['Deep Void Teal','#0D3036'],['Sage','#9FB4A2'],['Mars Rust','#C86D51'],['Nebula Lavender','#C5B9CD']];
+const mk=(id,list,name,def)=>{$(id).innerHTML=list.map((o,i)=>`<label><input type="radio" name="${name}" value="${i}"${i===def?' checked':''}><span class="o"><span>${o[3]||(id==='bcolor')?`<b class="dot" style="background:${o[3]||o[1]}"></b>`:''}${esc(o[0])}</span>${id==='bcolor'?'':`<i>${esc(o[1])}</i>`}</span></label>`).join('')};
+mk('size',sizes,'size',0);mk('alt',alts,'alt',1);mk('bcolor',bcolors,'bcolor',0);
+$('adds').innerHTML=addons.map((a,i)=>`<label><input type="checkbox" value="${i}"><span><b>${esc(a[0])}</b><i>${esc(a[1])}</i></span><em>+${money(a[2])}</em></label>`).join('');
+const sel=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+const picked=()=>[...document.querySelectorAll('#adds input:checked')].map(c=>addons[+c.value]);
+const unit=()=>49.99+sizes[sel('size')][2]+alts[sel('alt')][2]+picked().reduce((a,x)=>a+x[2],0);
+const note=t=>{$('note').textContent=t};
+const showPrice=()=>{$('price').textContent=money(unit())};
+
+// featured image swaps with the lid
+const mainImg=$('mainImg');
+const show=(file,alt)=>{if(mainImg.getAttribute('src')===IMG+file+'.jpg')return;mainImg.style.opacity=0;setTimeout(()=>{mainImg.src=IMG+file+'.jpg';mainImg.alt=alt;mainImg.style.opacity=1},reduce?0:150)};
+
+document.querySelectorAll('#adds input').forEach(c=>c.addEventListener('change',()=>{showPrice();
+  const v=+c.value;note(c.checked&&v===2?'Good news: the contents have never been lost. Bad news: there are no contents.':c.checked&&v===4?'The emotional support jar is also empty. They understand each other.':'')}));
+document.querySelectorAll('#size input,#alt input').forEach(r=>r.addEventListener('change',()=>{showPrice();
+  if(r.name==='alt'){const a=alts[+r.value];show(a[4],'A Space Air jar with the '+a[1].split('· ')[1]);note({'0':'Edge of Space: technically barely space, so we knocked ten dollars off.','3':'Moon air: harvested at night, so it is extra dark nothing.','4':'Martian Reserve: aged on the red planet for 4.6 billion years. Still nothing.'}[r.value]||'')}else note('')}));
+let qty=1;
+const setQty=n=>{qty=Math.max(1,Math.min(99,n));$('qty').textContent=qty;note(qty>=10?'Whoa there, astronaut. That is a lot of nothing.':'')};
+$('minus').addEventListener('click',()=>setQty(qty-1));$('plus').addEventListener('click',()=>setQty(qty+1));
+
+// jar easter eggs
+const main=$('main'),say=$('say');let sayT=0,pokes=0;
+const lines=['Still nothing in there.','Shaking it won\u2019t help.','Listen closely. That\u2019s the sound of the void.','You\u2019re letting the nothing settle.','Greg worked hard on this one.'];
+const speak=t=>{say.textContent=t;say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),2200)};
+const shake=()=>{if(reduce)return;main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+const poke=()=>{pokes++;shake();speak(pokes===7?'Okay, fine: you found the secret. It\u2019s also nothing.':lines[(pokes-1)%lines.length])};
+main.addEventListener('click',poke);main.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+
+// cart
+let cart=[];
+const renderCart=()=>{$('count').textContent=cart.reduce((a,l)=>a+l.q,0);
+  $('lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><img src="${IMG}${l.img}.jpg" alt=""><div><b>${esc(l.name)}</b><span>${esc(l.detail)} · Qty ${l.q}</span><br><button class="rm" type="button" data-i="${i}">Remove</button></div><div class="amt">${money(l.p*l.q)}</div></div>`).join(''):'<p class="empty">Your cart is empty. Ironically, this is the only time it has had something in common with our product.</p>';
+  $('total').textContent=money(cart.reduce((a,l)=>a+l.p*l.q,0));$('checkout').disabled=!cart.length};
+const addLine=(name,detail,img,p,q)=>{const hit=cart.find(l=>l.name===name&&l.detail===detail);if(hit)hit.q+=q;else cart.push({name,detail,img,p,q});renderCart()};
+$('lines').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);renderCart()});
+$('add').addEventListener('click',()=>{const a=alts[sel('alt')],ad=picked().map(x=>x[0]);
+  addLine('Space Air, '+sizes[sel('size')][0],a[0]+(ad.length?' · With '+ad.join(', '):''),a[4],unit(),qty);
+  shake();speak('*nothing comes out*');note(`Added ${qty} jar${qty>1?'s':''} of nothing to your cart.`)});
+$('addCarton').addEventListener('click',e=>{addLine('Space Air To Go','Carton · Spout: do not open','sa-togo',12.99,1);e.target.textContent='Added! Add another · $12.99'});
+$('addBottle').addEventListener('click',e=>{const c=bcolors[sel('bcolor')][0];addLine('Space Air Bottle',c+' · Keeps nothing cold','sa-bottles',34.99,1);e.target.textContent='Added! Add another · $34.99'});
+let lastFocus=null;
+const openCart=()=>{lastFocus=document.activeElement;$('cart').classList.add('open');$('cart').setAttribute('aria-hidden','false');$('scrim').style.display='block';$('done').textContent='';$('closeCart').focus()};
+const closeCart=()=>{$('cart').classList.remove('open');$('cart').setAttribute('aria-hidden','true');$('scrim').style.display='none';if(lastFocus)lastFocus.focus()};
+$('cartBtn').addEventListener('click',openCart);$('closeCart').addEventListener('click',closeCart);$('scrim').addEventListener('click',closeCart);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cart').classList.contains('open'))closeCart()});
+$('checkout').addEventListener('click',()=>{const n=cart.reduce((a,l)=>a+l.q,0);cart=[];renderCart();
+  $('done').textContent=`Order complete! We charged you $0.00 for ${n} item${n>1?'s':''} of nothing. Nothing will ship in 3\u20135 business days.`});
+$('greg').addEventListener('click',()=>{$('gregMsg').textContent='Greg is currently in orbit. He will call you back in 6 to 8 months.'});
+showPrice();renderCart();
+}
+</script>
+</body>
+</html>
