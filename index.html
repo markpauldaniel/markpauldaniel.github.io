@@ -127,6 +127,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,248,247,.92);backdro
 .gal button:focus-visible{outline:3px solid var(--sea)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 @media(prefers-reduced-motion:reduce){.slide.inR,.slide.inL{animation:none}}
+#rtpage{position:fixed;inset:0;z-index:90;background:var(--or);color:#141516;display:grid;place-items:center;will-change:clip-path}
+#rtpage .back{position:absolute;top:16px;left:16px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #141516;background:transparent;color:#141516;font:700 15px Archivo,sans-serif;cursor:pointer}
+#rtpage .back:focus-visible{outline:3px solid #141516;outline-offset:3px}
+#rtpage .ph{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(28px,5vw,56px);opacity:.18;text-align:center;padding:0 16px}
 #lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#eef1ef;color:#141516;font:700 22px Archivo,sans-serif;cursor:pointer}
 /* how */
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
@@ -282,7 +286,7 @@ document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Ruin Treasure gate: change these two at launch (a code on a static site hides the link but does not truly lock it)
-const GAME_CODE='TREASURE',GAME_URL='',TRAILER='https://youtu.be/p-sSDKzufNo';
+const GAME_CODE='4815162342',GAME_URL='',TRAILER='https://youtu.be/p-sSDKzufNo';
 // media: v = loop video, p = poster, full = version with sound, bg = fill colour, fit = how it sits in the pop-up, cfit = how it sits in its card
 const V=(v,bg,o={})=>({v,p:o.p||v,full:o.full,bg,fit:o.fit||'contain',cfit:o.cfit||'cover'}),I=(i,bg,o={})=>({i,bg,fit:o.fit||'contain',cfit:o.cfit||'cover',ext:o.ext||'jpg',pos:o.pos});
 const works=[
@@ -354,10 +358,9 @@ const openLb=i=>{const w=works[i];opener=document.activeElement;
     pickList(info,boardGame,'#bg-cap','#bg-gal');
     const f=info.querySelector('#rt'),msg=info.querySelector('#rt-msg');
     info.querySelector('#rt-open').addEventListener('click',()=>{f.hidden=false;info.querySelector('#rt-code').focus()});
-    f.addEventListener('submit',e=>{e.preventDefault();const ok=info.querySelector('#rt-code').value.trim().toUpperCase()===GAME_CODE;
+    f.addEventListener('submit',e=>{e.preventDefault();const ok=info.querySelector('#rt-code').value.replace(/[\s-]/g,'').toUpperCase()===GAME_CODE;
       if(!ok){msg.textContent="That's not it. The ruins remain unruined.";return}
-      if(GAME_URL){msg.innerHTML='';const a=document.createElement('a');a.href=GAME_URL;a.className='btn sea';a.target='_blank';a.rel='noopener';a.textContent='Play Ruin Treasure ↗';msg.appendChild(a)}
-      else msg.textContent="Code accepted! The digital edition is still being excavated. Check back soon."});
+      msg.textContent='';const o=wipeOrigin(f.querySelector('button[type=submit]'));openGame(o.x,o.y)});
   }else{
     let h=`<span class="lab">${esc(w.l)}</span><h3 id="lb-t">${esc(w.t)}</h3><p>${esc(w.b)}</p>`;
     if(w.link)h+=`<div class="acts"><a class="btn sea" href="${w.link[0]}" target="_blank" rel="noopener">${esc(w.link[1])}</a></div>`;
@@ -375,6 +378,27 @@ const placePics={
 };
 document.querySelectorAll('#places button').forEach(b=>{const pp=placePics[b.textContent];if(!pp)return;b.classList.add('has');b.setAttribute('aria-label',b.textContent+': see a photo');
   b.addEventListener('click',()=>{opener=b;info.innerHTML=`<span class="lab">A place that shaped the work</span><h3 id="lb-t">${esc(b.textContent)}</h3><p>${esc(pp.c)}</p>`;show(pp.m);lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()})});
+// game wipe: a circle from the click point turns turbulent and grows to fill the screen
+let lastPtr=null;addEventListener('pointerdown',e=>{lastPtr={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+const wipeOrigin=btn=>{if(lastPtr&&performance.now()-lastPtr.t<1500)return lastPtr;const r=btn.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}};
+const wipe=(el,x,y,reverse,done)=>{
+  if(reduce){el.style.clipPath=reverse?'circle(0 at 0 0)':'none';done&&done();return}
+  const W=innerWidth,H=innerHeight,maxR=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.3,N=140,dur=reverse?900:1400,t0=performance.now(),ph=[Math.random()*6,Math.random()*6,Math.random()*6,Math.random()*6];
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),q=reverse?1-k:k,e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,t=(now-t0)/1000;
+    const R=10+e*maxR,amp=Math.min(1,q*4)*.26*(1-Math.max(0,(q-.82)/.18));
+    const pts=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,n=.45*Math.sin(3*a+t*2.3+ph[0])+.3*Math.sin(5*a-t*3.1+ph[1])+.17*Math.sin(8*a+t*4.6+ph[2])+.08*Math.sin(13*a-t*6+ph[3]),r=Math.max(0,R*(1+amp*n));pts.push(`${(x+Math.cos(a)*r).toFixed(1)}px ${(y+Math.sin(a)*r).toFixed(1)}px`)}
+    el.style.clipPath=`polygon(${pts.join(',')})`;
+    if(k<1)requestAnimationFrame(step);else{if(!reverse)el.style.clipPath='none';done&&done()}};
+  requestAnimationFrame(step)};
+const openGame=(x,y)=>{
+  const pg=document.createElement('div');pg.id='rtpage';pg.setAttribute('role','dialog');pg.setAttribute('aria-label','Ruin Treasure');
+  pg.innerHTML='<button type="button" class="back">← Back to the site</button><div class="ph">Ruin Treasure loads here</div>';
+  pg.style.clipPath='circle(0 at 0 0)';document.body.appendChild(pg);
+  const back=pg.querySelector('.back');
+  const close=()=>{removeEventListener('keydown',esc,true);const r=back.getBoundingClientRect();wipe(pg,r.left+r.width/2,r.top+r.height/2,true,()=>pg.remove())};
+  const esc=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};
+  addEventListener('keydown',esc,true);back.addEventListener('click',close);
+  wipe(pg,x,y,false,()=>{if(GAME_URL){location.href=GAME_URL;return}back.focus()})};
 const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';document.body.style.overflow='';if(opener)opener.focus()};
 document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
 document.getElementById('lb-x').addEventListener('click',closeLb);
