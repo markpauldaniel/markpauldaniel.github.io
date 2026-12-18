@@ -312,8 +312,13 @@ const works=[
   {t:'Center Stage',l:'Event promo · Campus entertainment',c:'Premier entertainment coming to campus. Please silence your phones.',
    b:'Center Stage brought big-name shows to campus, and the promos had to feel like opening night: velvet curtains, a spotlight, a little fog, and “coming this week” said with full theater-kid energy.',
    items:[{t:'Center Stage teaser',c:'Curtain up, lights down.',m:V('center-stage','#120a12')},
-          {t:'LEO',c:'A promo for a Center Stage event. Yes, he’s upside down. That’s show business.',m:V('leo','#35547b')}]}
+          {t:'LEO',c:'A promo for a Center Stage event. Yes, he’s upside down. That’s show business.',m:V('leo','#35547b')}]},
+  {t:'Space Air',l:'Fake store · Satire',c:'Authentic air, hand-harvested from space. Jar may appear empty.',
+   b:'Every portfolio needs a premium online store selling jars of air collected in space. There is no air in space. That is the joke, and also the product. Nothing here is for sale, but please, browse, and maybe click the jar a few times.',
+   m:I('space-air','#d9d3c7'),pm:I('space-air-lineup','#efe9dd'),store:'store.html'}
 ];
+// display order of the work cards (the featured piece stays first)
+{const order=['A Bar of Soap Opera','Ruin Treasure','Space Air','Procare','Pumpkin Candy Corn Trip','ALPS','More from Soapbox','Center Stage'];works.sort((x,y)=>order.indexOf(x.t)-order.indexOf(y.t))}
 const boardGame=[
   {t:'The box',c:'2–6 players, ages 5 and up, 30+ minutes, and one very green box.',m:I('rt-box','#3f6b1f',{fit:'cover'})},
   {t:'Coins in the wild',c:'A still from the trailer. These coins have seen things.',m:I('rt-coins-photo','#69696b',{fit:'cover'})},
@@ -327,7 +332,7 @@ const mOf=w=>w.m||w.items[0].m;
 const src=m=>m.v?`work/${m.p}.jpg`:`work/${m.i}.${m.ext}`;
 const media=(m,big)=>{const fit=big?m.fit:m.cfit;const st=`style="object-fit:${fit}${m.pos?';object-position:'+m.pos:''}"`;
   return m.v?`<video ${st} src="work/${big&&m.full?m.full:m.v}.mp4" poster="${big&&m.full&&m.v==='procare-loop'?'work/procare-tall.jpg':src(m)}" muted loop playsinline preload="metadata"${big?' autoplay'+(m.full?' controls':''):''}></video>`:`<img ${st} src="${src(m)}" alt="" loading="lazy">`};
-const card=(w,i)=>{const m=mOf(w);return `<button type="button" class="card rv${w.feat?' feat':''}" data-i="${i}"><div class="art" style="background:${m.bg}">${media(m,false)}</div><div class="meta"><span class="lab">${esc(w.l)}</span><h3>${esc(w.t)}</h3><p>${esc(w.c)}</p>${w.feat||(m.full)?'<span class="play">Watch it with sound ↗</span>':''}${w.items?`<span class="play">${w.items.length>1?w.items.length+' pieces inside':'Look inside'} ↗</span>`:''}${w.ruin?'<span class="play">Play or explore ↗</span>':''}</div></button>`};
+const card=(w,i)=>{const m=mOf(w);return `<button type="button" class="card rv${w.feat?' feat':''}" data-i="${i}"><div class="art" style="background:${m.bg}">${media(m,false)}</div><div class="meta"><span class="lab">${esc(w.l)}</span><h3>${esc(w.t)}</h3><p>${esc(w.c)}</p>${w.feat||(m.full)?'<span class="play">Watch it with sound ↗</span>':''}${w.items?`<span class="play">${w.items.length>1?w.items.length+' pieces inside':'Look inside'} ↗</span>`:''}${w.ruin?'<span class="play">Play or explore ↗</span>':''}${w.store?'<span class="play">Visit the store ↗</span>':''}</div></button>`};
 document.getElementById('grid').innerHTML=works.map(card).join('');
 
 const vids=[...document.querySelectorAll('.card video')];
@@ -364,8 +369,9 @@ const openLb=i=>{const w=works[i];opener=document.activeElement;
   }else{
     let h=`<span class="lab">${esc(w.l)}</span><h3 id="lb-t">${esc(w.t)}</h3><p>${esc(w.b)}</p>`;
     if(w.link)h+=`<div class="acts"><a class="btn sea" href="${w.link[0]}" target="_blank" rel="noopener">${esc(w.link[1])}</a></div>`;
+    if(w.store)h+=`<div class="acts"><a class="btn or" href="${w.store}">Visit the store →</a></div>`;
     if(w.items)h+=`<p class="itcap" id="lb-cap">${esc(w.items[0].c)}</p><div class="items">${w.items.map((it,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}"><img src="${src(it.m)}" alt=""><span><b>${esc(it.t)}</b></span></button>`).join('')}</div>`;
-    info.innerHTML=h;show(mOf(w));if(w.items)pickList(info,w.items,'#lb-cap','.items');
+    info.innerHTML=h;show(w.pm||mOf(w));if(w.items)pickList(info,w.items,'#lb-cap','.items');
   }
   lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()};
 // places easter eggs: add a photo for each place here
