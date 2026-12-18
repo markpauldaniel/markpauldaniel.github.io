@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark Paul Daniel Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday studio site: confident, plain-spoken, a little playful
+   IDEA a design studio's homepage: big caps statement, facts row, work grid, how I work, background, call to action
+   PICTURE a seafoam moon carrying the flat MPD mark beside the headline, turning flat as you scroll
+   COLOUR light #f6f8f7 ground, near-black ink, seafoam #72cbad accent, one night band for the work
+   TYPE Archivo expanded 900 for caps headlines + Archivo for text
+   LAYOUT laptop: headline left with moon right, facts row under; phone: headline, moon, facts stacked */
+:root{color-scheme:light;--or:#f2b230;--bg:#f6f8f7;--ink:#141516;--mut:#5f6064;--sea:#72cbad;--night:#101413;--line:rgba(20,21,22,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.band{padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cap{font-weight:900;font-stretch:115%;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;margin:0}
+.lab{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:var(--or);border-color:var(--or);color:#141516}
+.or-t{color:var(--or)}
+.btn.sea{background:var(--sea);border-color:var(--sea);color:#08201a}
+.arrow{text-decoration:none;font-weight:600;border-bottom:2px solid var(--sea);padding-bottom:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(246,248,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:115%;font-size:18px;text-transform:uppercase}
+.home img{width:38px;height:38px}
+#nav{display:flex;align-items:center;gap:6px}
+#nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+#nav a:hover{background:rgba(20,21,22,.07)}
+#nav a.cta{background:var(--ink);color:var(--bg);padding:10px 18px;margin-left:6px}
+#menu{display:none;font:600 16px Archivo,sans-serif;background:transparent;border:2px solid var(--ink);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:0}
+.hero h1{font-size:clamp(52px,8.4vw,128px)}
+.hero h1 span{color:var(--sea);-webkit-text-stroke:0}
+.moon{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#a6e3cc,var(--sea) 55%,#4ea98a);display:grid;place-items:center;box-shadow:0 30px 60px rgba(46,120,96,.25);position:relative}
+.moon img{width:64%;height:64%;transform:rotate(var(--r,0deg))}
+.moon::after{content:"";position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:var(--or);right:-2%;top:8%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:22px}
+.facts b{display:block;font-size:clamp(20px,2vw,26px);font-weight:800;margin-top:4px}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,56px);align-items:end;margin-top:36px}
+.intro p{font-size:clamp(19px,1.7vw,23px);margin:0;max-width:44ch}
+.intro .row{display:flex;gap:12px;flex-wrap:wrap}
+/* strip */
+.strip{background:#f6f8f7;border-block:1px solid var(--line);overflow:hidden;padding:20px 0}
+.track{display:flex;gap:56px;width:max-content;animation:slide 40s linear infinite}
+.track span{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(24px,3vw,38px);color:var(--mut);white-space:nowrap}
+.track span:nth-child(3n+2){color:var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;padding:0 16px}}
+/* work */
+.night{background:var(--night);color:#eef1ef}
+.night .lab{color:#9fb3ab}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(40px,6vw,84px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch;border-radius:14px;overflow:hidden;background:#182019;transition:transform .35s cubic-bezier(.2,.8,.2,1);text-align:left;color:#eef1ef}
+.card:hover{transform:translateY(-6px)}
+.card:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.card .art{aspect-ratio:1;overflow:hidden;background:#0d1210}
+.card .art video,.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card .art.contain video,.card .art.contain img{object-fit:contain}
+.card:hover .art video,.card:hover .art img{transform:scale(1.04)}
+.card .meta{padding:16px 18px 20px;flex:1}
+.card .lab{color:var(--sea)}
+.card h3{margin:6px 0 4px;font-size:22px;font-weight:800;line-height:1.1}
+.card p{margin:0;color:#b9c6c1;font-size:15px}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}
+.feat .art{aspect-ratio:16/9}
+.feat .meta{padding:28px 32px}
+.feat h3{font-size:clamp(30px,3.4vw,46px)}
+.feat p{font-size:17px}
+.play{display:inline-flex;margin-top:16px;font-weight:600;border-bottom:2px solid var(--sea);padding-bottom:2px;transition:border-color .25s}
+.card:hover .play,.card:focus-visible .play{border-color:var(--or)}
+.note{color:#9fb3ab;font-size:14px;margin-top:22px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,11,.88);display:none;align-items:center;justify-content:center;padding:max(3vw,16px)}
+#lb.open{display:flex}
+#lb .box{background:#121816;color:#eef1ef;border-radius:16px;overflow:hidden;width:min(980px,100%);max-height:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#lb .media{background:#0d1210;position:relative;min-height:min(72vh,600px);transition:background .3s}
+#lb .media video,#lb .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#lb .info{padding:28px 28px 32px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;overflow:auto}
+#lb .info .lab{color:var(--sea)}
+#lb h3{margin:0;font-size:clamp(28px,3vw,40px);font-weight:900;font-stretch:115%;text-transform:uppercase;line-height:.95}
+#lb p{margin:0;color:#b9c6c1}
+#lb .items{display:grid;gap:8px;width:100%;margin-top:10px}
+#lb .items button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:10px;border:1px solid #2a3833;width:100%}
+#lb .items button[aria-pressed=true]{border-color:var(--sea);background:#18221e}
+#lb .items button:focus-visible{outline:3px solid var(--sea)}
+#lb .items img{width:56px;height:56px;object-fit:cover;border-radius:6px;display:block}
+#lb .items b{display:block;font-size:15px}
+#lb .items span{font-size:13px;color:#9fb3ab}
+#lb .itcap{margin-top:6px;color:#eef1ef;font-weight:600}
+#lb .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#lb .acts .btn{min-height:46px;padding:0 18px;font-size:15px;border-color:#eef1ef;color:#eef1ef}
+#lb .acts .btn.sea{color:#08201a;border-color:var(--sea)}
+#lb form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px}
+#lb form input{flex:1 1 160px;width:auto;text-transform:uppercase;letter-spacing:.08em}
+#lb .msg{min-height:1.4em;color:var(--sea);font-weight:600}
+#lb .info{position:relative}
+.slides{width:100%;overflow:hidden}
+.slide{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding-bottom:56px;position:relative;width:100%}
+.slide[hidden]{display:none}
+.slide.inR{animation:inR .4s cubic-bezier(.2,.8,.2,1)}
+.slide.inL{animation:inL .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}}
+.flip{all:unset;cursor:pointer}
+.slide .flip{position:absolute;bottom:4px;font-weight:700;border-bottom:2px solid var(--sea);padding-bottom:2px;color:#eef1ef}
+.slide .flip.r{right:0}.slide .flip.l{left:0}
+.slide .flip:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;margin-top:6px}
+.gal button{all:unset;cursor:pointer;border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:1;background:#e9f3ee}
+.gal button[aria-pressed=true]{border-color:var(--sea)}
+.gal button:focus-visible{outline:3px solid var(--sea)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:reduce){.slide.inR,.slide.inL{animation:none}}
+#rtpage{position:fixed;inset:0;z-index:90;background:var(--or);color:#141516;display:grid;place-items:center;will-change:clip-path}
+#rtpage .back{position:absolute;top:16px;left:16px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #141516;background:transparent;color:#141516;font:700 15px Archivo,sans-serif;cursor:pointer}
+#rtpage .back:focus-visible{outline:3px solid #141516;outline-offset:3px}
+#rtpage .ph{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(28px,5vw,56px);opacity:.18;text-align:center;padding:0 16px}
+#lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#eef1ef;color:#141516;font:700 22px Archivo,sans-serif;cursor:pointer}
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.how h2{font-size:clamp(38px,4.6vw,64px);line-height:1}
+.how p{font-size:19px;margin:18px 0 22px;max-width:46ch}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(20px,2vw,26px);font-weight:600}
+.svc li span{font-size:14px;color:var(--mut);font-weight:400;text-align:right}
+/* experience row inside About */
+.exp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:16px;margin-top:clamp(20px,3vw,40px)}
+.role{background:#e9efec;border-radius:14px;padding:20px 22px;border-top:4px solid var(--or)}
+.role .lab{display:block;margin-bottom:6px}
+.role b{display:block;font-size:20px;line-height:1.2}
+.role span.w{color:var(--mut)}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.places button{font:600 14px Archivo,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px;min-height:34px;cursor:default;transition:background .2s,color .2s,border-color .2s}
+.places button:hover,.places button:focus-visible{background:var(--or);border-color:var(--or);color:#fff}
+.places button.has{cursor:pointer}
+@media(max-width:1000px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.exp{grid-template-columns:minmax(0,1fr)}}
+/* side project */
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
+.tile{border-radius:16px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-height:280px;justify-content:flex-end}
+.tile h3{margin:0;font-size:clamp(30px,3.4vw,46px);font-weight:900;font-stretch:115%;text-transform:uppercase;line-height:.95}
+.tile p{margin:0;max-width:44ch}
+.t1{background:var(--sea);color:#08201a}
+.t2{background:#f2b230}
+/* cta */
+.cta-band{text-align:left}
+.cta-band h2{font-size:clamp(56px,11vw,170px)}
+.cta-band h2 span{color:var(--sea)}
+.cta-band h2 .or-t{color:var(--or)}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);margin-top:48px}
+form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#b9c6c1}
+input,textarea{font:16px Archivo,sans-serif;color:#eef1ef;background:#182019;border:1px solid #33433d;border-radius:8px;padding:13px 14px;width:100%}
+textarea{min-height:130px;resize:vertical}
+#ok{min-height:1.5em;margin:0;color:var(--sea);font-weight:600}
+#ok.err{color:#ff9a8a}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#f-btn[disabled]{opacity:.6;cursor:default;transform:none}
+footer .fbar{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-weight:600}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:14px;color:var(--mut)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}#lb .box{grid-template-columns:minmax(0,1fr);overflow:auto}#lb .media{min-height:min(48vh,420px)}}
+@media(max-width:760px){
+ #menu{display:inline-flex;align-items:center}
+ #nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#f6f8f7;padding:10px 16px 18px;border-bottom:1px solid var(--line)}
+ #nav.open{display:flex}
+ #nav a.cta{margin:6px 0 0;text-align:center}
+ .hero,.intro,.how,.bg,.contact,.side{grid-template-columns:minmax(0,1fr)}
+ .moon{max-width:260px;justify-self:center;order:-1}
+ .hero{padding-top:0}
+ .facts{grid-template-columns:minmax(0,1fr);gap:12px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .card h3{font-size:19px}.card .meta{padding:12px 14px 16px}.card p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.card .art svg,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="home" href="#top"><img src="logo-black.png" alt="">Mark Paul Daniel</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#how">About</a><a class="cta" href="#contact">Start a project ↗</a></nav>
+</div></header>
+
+<section class="band" id="top" style="padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,64px);background:#f6f8f7"><div class="wrap">
+  <div class="hero">
+    <h1 class="cap">Design and motion that <span>stops the scroll</span></h1>
+    <div class="moon" aria-hidden="true"><img src="logo-white.png" alt=""></div>
+  </div>
+  <div class="facts">
+    <div><span class="lab">Based</span><b>Georgia, USA</b></div>
+    <div><span class="lab">Focus</span><b>Graphic and motion design</b></div>
+    <div><span class="lab">Background</span><b>B.A. Communication</b></div>
+  </div>
+  <div class="intro">
+    <p>I'm Mark, a graphic and motion designer who takes the work very seriously and himself not at all. Brands, animation, video and campaigns, built to look great, work hard and be a little weird in the best way.</p>
+    <div class="row"><a class="btn or" href="#work">See the work</a><a class="btn" href="#how">How I work →</a></div>
+  </div>
+</div></section>
+
+<div class="strip" aria-label="Selected projects"><div class="track" id="track"></div></div>
+
+<section class="band night" id="work"><div class="wrap">
+  <div class="head"><div><span class="lab">Selected work</span><h2 class="cap" style="margin-top:10px">La vida es bella</h2></div><span class="lab">Tap any piece to see it larger</span></div>
+  <div class="grid" id="grid"></div>
+  
+</div></section>
+
+<section class="band" id="how"><div class="wrap how">
+  <div class="rv">
+    <span class="lab">About</span>
+    <h2 class="cap" style="margin-top:12px">Fully certified in making things look <span class="or-t">awesome.</span></h2>
+    <p>I love design, content creation and the problems nobody else wants. From the first sketch to the final export, I take on print, motion, video and the web, and I keep an eye on the numbers so we know what worked.</p>
+    <a class="arrow" href="#contact">Start a conversation ↗</a>
+  </div>
+  <ul class="svc rv">
+    <li>Graphic design<span>Brand marks, print, layouts</span></li>
+    <li>Motion graphics<span>Logos and explainers that move</span></li>
+    <li>Animation<span>2D and character work</span></li>
+    <li>Video production<span>Shoots, edits, reels</span></li>
+    <li>Web design<span>Sites people enjoy using</span></li>
+    <li>Ad campaigns and analytics<span>Creative, then the results</span></li>
+  </ul>
+  <div class="exp">
+    <div class="role rv"><span class="lab">Now</span><b>CMO and creative director</b><span class="w">Procare</span></div>
+    <div class="role rv"><span class="lab">Before</span><b>Designer and animator</b><span class="w">An ad agency</span></div>
+    <div class="role rv"><span class="lab">Before that</span><b>Marketing director</b><span class="w">A university organization</span></div>
+    <div class="role rv"><span class="lab">Places that shaped the work</span><div class="places" id="places"><button type="button">Florida</button><button type="button">Utah</button><button type="button">Argentina</button><button type="button">Idaho</button><button type="button">Georgia</button></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap side">
+  <div class="tile t1 rv"><span class="lab" style="color:#0d3a2e">Side project · Coming soon</span><h3>Ruin Treasure, online</h3><p>My senior-project board game, rebuilt for the browser. Grab a room code, roll, steal and dodge your way to the most coins.</p></div>
+  <div class="tile t2 rv"><span class="lab" style="color:#5a3d00">Fun fact</span><h3>Tacos are awesome</h3><p>A great taco takes real effort, and so does great design. Talk to me about bringing your idea to life.</p></div>
+</div></section>
+
+<section class="band night cta-band" id="contact"><div class="wrap">
+  <h2 class="cap">Got an idea? <span>Let's make it</span><span class="or-t">.</span></h2>
+  <div class="contact">
+    <p style="font-size:19px;max-width:36ch;margin:0;color:#b9c6c1">Tell me a bit about the project, the timeline and what success looks like. I'll get back to you soon.</p>
+    <form id="f" action="https://formspree.io/f/xkjbbdzq" method="POST">
+      <div class="two"><label for="f-n">Name<input id="f-n" name="name" required autocomplete="name" maxlength="120"></label><label for="f-e">Email address<input id="f-e" name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+      <label for="f-m">Message<textarea id="f-m" name="message" required maxlength="5000"></textarea></label>
+      <input type="hidden" name="_subject" value="New message from markpauldaniel.com">
+      <div class="trap" aria-hidden="true"><label for="f-g">Leave this empty</label><input id="f-g" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div><button class="btn sea" type="submit" id="f-btn">Start a project ↗</button></div>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:48px 28px"><div class="wrap">
+  <div class="fbar">
+    <a class="home" href="#top"><img src="logo-black.png" alt="">Mark Paul Daniel</a>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#how">About</a><a href="#contact">Contact</a></nav>
+    <span>Georgia, USA</span>
+  </div>
+  <div class="legal"><span>© 2026 Mark Paul Daniel. No bars of soap were harmed.</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t"><button class="x" id="lb-x" aria-label="Close">×</button><div class="box"><div class="media" id="lb-m"></div><div class="info"></div></div></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Ruin Treasure gate: change these two at launch (a code on a static site hides the link but does not truly lock it)
+const GAME_CODE='4815162342',GAME_URL='',TRAILER='https://youtu.be/p-sSDKzufNo';
+// media: v = loop video, p = poster, full = version with sound, bg = fill colour, fit = how it sits in the pop-up, cfit = how it sits in its card
+const V=(v,bg,o={})=>({v,p:o.p||v,full:o.full,bg,fit:o.fit||'contain',cfit:o.cfit||'cover'}),I=(i,bg,o={})=>({i,bg,fit:o.fit||'contain',cfit:o.cfit||'cover',ext:o.ext||'jpg',pos:o.pos});
+const works=[
+  {t:'A Bar of Soap Opera',l:'Motion graphic · Soapbox Agency',c:"He's a bar of soap. She's a bar of soap. Only one of them is lathered in secrets.",
+   b:"Soapbox Agency wanted something that stood out, so I gave them a telenovela starring a bar of soap: dramatic chandeliers, dramatic kneeling, dramatic everything. It's ridiculous on purpose. Under the suds, it's a tight motion piece with character animation, camera moves and comic timing that lands in under six seconds. Sound on, por favor.",
+   m:V('soapbox-loop','#f3c79a',{p:'soap-opera',full:'soapbox-full'}),feat:1},
+  {t:'Ruin Treasure',l:'Game design · Board game, reimagined',c:'My senior-project board game, back from the ruins as a video game. Coins will be stolen. Friendships may be too.',
+   m:I('ruin-treasure','#198d48'),ruin:1},
+  {t:'ALPS',l:'Explainer animation',c:'Matching students with companies for real casework. Mountains included at no extra cost.',
+   b:'ALPS pairs students with companies to work on real cases and projects. My job was to make that pitch quick and clear, with an animated map that takes you from “what is this?” to “where do I sign up?” in one trip.',
+   m:V('alps','#fa806f'),link:['https://www.youtube.com/watch?v=dXaH_yDyo7U','Watch the full video ↗']},
+  {t:'Procare',l:'Rebrand · Brand and creative direction',c:"The best care is Procare. Keeping it on brand? That's on me.",
+   b:"This video is all about the rebrand: ProCare became Procare, with a new look and the same great service. Procare is a local pest control company, and I run the marketing campaigns and the design behind them, from this rebrand to the ads. When business meets business, it's all business. And bugs. Mostly bugs.",
+   m:V('procare-loop','#025f49',{p:'procare-sq',full:'procare-full'})},
+  {t:'Pumpkin Candy Corn Trip',l:'Short animations',c:'A pumpkin goes for a nice walk. Candy corn has other plans.',
+   b:"Little animations I make because some ideas don't need a client, just a free afternoon.",
+   items:[{t:'Pumpkin Candy Corn Trip',c:'He was having a gourd day. Then the candy corn showed up.',m:V('pumpkin','#f4e8c1')},
+          {t:'Book World',c:'Open a book and suddenly it’s the whole planet. Reading really does take you places.',m:V('book-world','#fbfbfb')},
+          {t:'Revive',c:'Big words, moving with intent.',m:V('revive','#2a5a1c')}]},
+  {t:'More from Soapbox',l:'Agency work · Soapbox',c:'Other work from my agency days. No soap operas this time. (Probably.)',
+   b:'More pieces from my time at Soapbox Agency.',
+   items:[{t:'Soapbox cereal',c:'The agency, as a breakfast cereal. Part of a complete creative breakfast. Octopus not included.',m:I('soapbox','#3fb3e6',{fit:'cover'})}]},
+  {t:'Center Stage',l:'Event promo · Campus entertainment',c:'Premier entertainment coming to campus. Please silence your phones.',
+   b:'Center Stage brought big-name shows to campus, and the promos had to feel like opening night: velvet curtains, a spotlight, a little fog, and “coming this week” said with full theater-kid energy.',
+   items:[{t:'Center Stage teaser',c:'Curtain up, lights down.',m:V('center-stage','#120a12')},
+          {t:'LEO',c:'A promo for a Center Stage event. Yes, he’s upside down. That’s show business.',m:V('leo','#35547b')}]}
+];
+const boardGame=[
+  {t:'The box',c:'2–6 players, ages 5 and up, 30+ minutes, and one very green box.',m:I('rt-box','#3f6b1f',{fit:'cover'})},
+  {t:'Coins in the wild',c:'A still from the trailer. These coins have seen things.',m:I('rt-coins-photo','#69696b',{fit:'cover'})},
+  {t:'Treasure coins',c:'The currency of the ruins. Ones and fives, no change given.',m:I('rt-coins','#e9f3ee',{ext:'png'})},
+  {t:'Cards and pieces',c:'Animal cards, action cards, a die and four brave pawns.',m:I('rt-cards','#e9f3ee',{ext:'png'})},
+  {t:'The explorers',c:'Molly, John, Sophie and Chuck. Pick a favorite. They will all betray you eventually.',m:I('rt-explorers','#e9f3ee',{ext:'png'})}
+];
+const names=works.map(w=>w.t).concat(['Graphic design','Motion','Video','Web']);
+document.getElementById('track').innerHTML=[...names,...names].map((n,i)=>`<span${i>=names.length?' aria-hidden="true"':''}>${esc(n)}</span>`).join('');
+const mOf=w=>w.m||w.items[0].m;
+const src=m=>m.v?`work/${m.p}.jpg`:`work/${m.i}.${m.ext}`;
+const media=(m,big)=>{const fit=big?m.fit:m.cfit;const st=`style="object-fit:${fit}${m.pos?';object-position:'+m.pos:''}"`;
+  return m.v?`<video ${st} src="work/${big&&m.full?m.full:m.v}.mp4" poster="${big&&m.full&&m.v==='procare-loop'?'work/procare-tall.jpg':src(m)}" muted loop playsinline preload="metadata"${big?' autoplay'+(m.full?' controls':''):''}></video>`:`<img ${st} src="${src(m)}" alt="" loading="lazy">`};
+const card=(w,i)=>{const m=mOf(w);return `<button type="button" class="card rv${w.feat?' feat':''}" data-i="${i}"><div class="art" style="background:${m.bg}">${media(m,false)}</div><div class="meta"><span class="lab">${esc(w.l)}</span><h3>${esc(w.t)}</h3><p>${esc(w.c)}</p>${w.feat||(m.full)?'<span class="play">Watch it with sound ↗</span>':''}${w.items?`<span class="play">${w.items.length>1?w.items.length+' pieces inside':'Look inside'} ↗</span>`:''}${w.ruin?'<span class="play">Play or explore ↗</span>':''}</div></button>`};
+document.getElementById('grid').innerHTML=works.map(card).join('');
+
+const vids=[...document.querySelectorAll('.card video')];
+if(!reduce&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const pr=e.target.play();if(pr)pr.catch(()=>{})}else e.target.pause()}},{threshold:.25});vids.forEach(v=>vo.observe(v))}
+else vids.forEach(v=>{const c=v.closest('.card');c.addEventListener('mouseenter',()=>{const pr=v.play();if(pr)pr.catch(()=>{})});c.addEventListener('mouseleave',()=>v.pause())});
+
+// pop-up
+const lb=document.getElementById('lb'),lbm=document.getElementById('lb-m'),info=lb.querySelector('.info');let opener=null;
+const show=m=>{lbm.style.background=m.bg;lbm.innerHTML=media(m,true);const v=lbm.querySelector('video');if(v){if(m.full)v.muted=false;const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;v.play().catch(()=>{})})}};
+const pickList=(root,list,capSel,sel)=>root.querySelectorAll(sel+' button').forEach(b=>b.addEventListener('click',()=>{const it=list[+b.dataset.k];show(it.m);root.querySelector(capSel).textContent=it.c;root.querySelectorAll(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const ruinHTML=w=>`<div class="slides">
+  <div class="slide" id="sA"><span class="lab">Video game · In the works</span><h3 id="lb-t">Ruin Treasure</h3>
+    <p>The board game is being reimagined as a video game you can play on your phone or in a browser. Make a room, share the code, and start ruining your friends' treasure from the comfort of your couch.</p>
+    <div class="acts"><button type="button" class="btn sea" id="rt-open">Enter the secret code</button></div>
+    <form id="rt" hidden><input id="rt-code" aria-label="Secret code" autocomplete="off" placeholder="Secret code"><button class="btn sea" type="submit">Unlock</button></form><p class="msg" id="rt-msg" role="status"></p>
+    <button type="button" class="flip r" data-to="b">The original board game →</button></div>
+  <div class="slide" id="sB" hidden><span class="lab">Board game · Senior project</span><h3>The original board game</h3>
+    <p>A game of collecting treasure in ruins while ruining other explorers' treasure. Roll, grab coins, play cards and steal from whoever is winning.</p>
+    <p class="itcap" id="bg-cap">${esc(boardGame[0].c)}</p>
+    <div class="gal" id="bg-gal">${boardGame.map((it,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}" aria-label="${esc(it.t)}"><img src="${src(it.m)}" alt=""></button>`).join('')}</div>
+    <div class="acts"><a class="btn" href="${TRAILER}" target="_blank" rel="noopener">Watch the trailer ↗</a></div>
+    <button type="button" class="flip l" data-to="a">← Back to the video game</button></div>
+</div>`;
+const openLb=i=>{const w=works[i];opener=document.activeElement;
+  if(w.ruin){info.innerHTML=ruinHTML(w);show(w.m);
+    const A=info.querySelector('#sA'),B=info.querySelector('#sB');
+    info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:w.m);(toB?B:A).querySelector('.flip').focus()}));
+    pickList(info,boardGame,'#bg-cap','#bg-gal');
+    const f=info.querySelector('#rt'),msg=info.querySelector('#rt-msg');
+    info.querySelector('#rt-open').addEventListener('click',()=>{f.hidden=false;info.querySelector('#rt-code').focus()});
+    f.addEventListener('submit',e=>{e.preventDefault();const ok=info.querySelector('#rt-code').value.replace(/[\s-]/g,'').toUpperCase()===GAME_CODE;
+      if(!ok){msg.textContent="That's not it. The ruins remain unruined.";return}
+      msg.textContent='';const o=wipeOrigin(f.querySelector('button[type=submit]'));openGame(o.x,o.y)});
+  }else{
+    let h=`<span class="lab">${esc(w.l)}</span><h3 id="lb-t">${esc(w.t)}</h3><p>${esc(w.b)}</p>`;
+    if(w.link)h+=`<div class="acts"><a class="btn sea" href="${w.link[0]}" target="_blank" rel="noopener">${esc(w.link[1])}</a></div>`;
+    if(w.items)h+=`<p class="itcap" id="lb-cap">${esc(w.items[0].c)}</p><div class="items">${w.items.map((it,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}"><img src="${src(it.m)}" alt=""><span><b>${esc(it.t)}</b></span></button>`).join('')}</div>`;
+    info.innerHTML=h;show(mOf(w));if(w.items)pickList(info,w.items,'#lb-cap','.items');
+  }
+  lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()};
+// places easter eggs: add a photo for each place here
+const placePics={
+  Argentina:{m:I('place-argentina','#5b8fd6',{fit:'cover'}),c:'Casa Rosada, Buenos Aires. Yes, the presidential palace is actually pink. I took this one myself.'},
+  Idaho:{m:I('place-idaho','#7fb0e0',{fit:'cover',pos:'50% 35%'}),c:'Back at BYU-I, with golden hour doing all the work. These days I\u2019m the BYU-I alumni chapter chair for Georgia, so technically I never really left.'},
+  Utah:{m:I('place-utah','#7fa6d6',{fit:'cover',pos:'50% 42%'}),c:'Salt Lake City: a bronze of Christ carrying the cross, with the temple spires rising behind it.'},
+  Florida:{m:I('place-florida','#9bc4dc',{fit:'cover',pos:'50% 58%'}),c:'Under a Florida pier, where the water really is that green. Perfect symmetry. Zero sunburn, for once.'},
+  Georgia:{m:I('place-georgia','#5f8f2e',{fit:'cover',pos:'50% 40%'}),c:'A North Georgia waterfall in full spring green. The stairs to the top are also very real, and there are a lot of them.'}
+};
+document.querySelectorAll('#places button').forEach(b=>{const pp=placePics[b.textContent];if(!pp)return;b.classList.add('has');b.setAttribute('aria-label',b.textContent+': see a photo');
+  b.addEventListener('click',()=>{opener=b;info.innerHTML=`<span class="lab">A place that shaped the work</span><h3 id="lb-t">${esc(b.textContent)}</h3><p>${esc(pp.c)}</p>`;show(pp.m);lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()})});
+// game wipe: a circle from the click point turns turbulent and grows to fill the screen
+let lastPtr=null;addEventListener('pointerdown',e=>{lastPtr={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+const wipeOrigin=btn=>{if(lastPtr&&performance.now()-lastPtr.t<1500)return lastPtr;const r=btn.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}};
+const wipe=(el,x,y,reverse,done)=>{
+  if(reduce){el.style.clipPath=reverse?'circle(0 at 0 0)':'none';done&&done();return}
+  const W=innerWidth,H=innerHeight,maxR=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.3,N=140,dur=reverse?900:1400,t0=performance.now(),ph=[Math.random()*6,Math.random()*6,Math.random()*6,Math.random()*6];
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),q=reverse?1-k:k,e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,t=(now-t0)/1000;
+    const R=10+e*maxR,amp=Math.min(1,q*4)*.26*(1-Math.max(0,(q-.82)/.18));
+    const pts=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,n=.45*Math.sin(3*a+t*2.3+ph[0])+.3*Math.sin(5*a-t*3.1+ph[1])+.17*Math.sin(8*a+t*4.6+ph[2])+.08*Math.sin(13*a-t*6+ph[3]),r=Math.max(0,R*(1+amp*n));pts.push(`${(x+Math.cos(a)*r).toFixed(1)}px ${(y+Math.sin(a)*r).toFixed(1)}px`)}
+    el.style.clipPath=`polygon(${pts.join(',')})`;
+    if(k<1)requestAnimationFrame(step);else{if(!reverse)el.style.clipPath='none';done&&done()}};
+  requestAnimationFrame(step)};
+const openGame=(x,y)=>{
+  const pg=document.createElement('div');pg.id='rtpage';pg.setAttribute('role','dialog');pg.setAttribute('aria-label','Ruin Treasure');
+  pg.innerHTML='<button type="button" class="back">← Back to the site</button><div class="ph">Ruin Treasure loads here</div>';
+  pg.style.clipPath='circle(0 at 0 0)';document.body.appendChild(pg);
+  const back=pg.querySelector('.back');
+  const close=()=>{removeEventListener('keydown',esc,true);const r=back.getBoundingClientRect();wipe(pg,r.left+r.width/2,r.top+r.height/2,true,()=>pg.remove())};
+  const esc=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};
+  addEventListener('keydown',esc,true);back.addEventListener('click',close);
+  wipe(pg,x,y,false,()=>{if(GAME_URL){location.href=GAME_URL;return}back.focus()})};
+const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';document.body.style.overflow='';if(opener)opener.focus()};
+document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
+document.getElementById('lb-x').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}});
+
+const rv=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('in'));
+
+const moon=document.querySelector('.moon');let tick=false;
+if(!reduce)addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;moon.style.setProperty('--r',(scrollY*.25).toFixed(1)+'deg')})},{passive:true});
+
+// contact form: sends to Formspree without leaving the page
+{const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=document.getElementById('f-btn'),label=btn.textContent;
+f.addEventListener('submit',async e=>{e.preventDefault();
+  if(f.elements._gotcha.value){ok.className='';ok.textContent='Got it!';f.reset();return}
+  btn.disabled=true;btn.textContent='Sending…';ok.className='';ok.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(r.ok){f.reset();ok.textContent="Got it! I'll write back faster than a pumpkin meets candy corn."}
+    else{let msg='Something went sideways. Please try again, or email markpauldaniel@gmail.com.';try{const d=await r.json();if(d&&d.errors&&d.errors.length)msg=d.errors.map(x=>x.message).join(' ')}catch(_){}ok.className='err';ok.textContent=msg}
+  }catch(_){ok.className='err';ok.textContent="That didn't send. Check your connection and try again, or email markpauldaniel@gmail.com."}
+  btn.disabled=false;btn.textContent=label})}
+}
+</script>
+</body>
+</html>
