@@ -96,7 +96,7 @@ legend{font-weight:600;margin-bottom:8px}
 .feat b{display:block;font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1;margin-bottom:10px}
 .feat p{margin:0;color:var(--mut)}
 .photo{border-radius:22px;overflow:hidden}
-.photo img{width:100%;height:auto}
+.photo img,.photo video{width:100%;height:auto;display:block}
 .lids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .lids div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
 .lids div span{display:block;font-weight:400;color:var(--mut);font-size:13px}
@@ -246,7 +246,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 </main>
 
 <section class="sec starry sky" id="harvest"><div class="wrap split">
-  <div class="photo tilt" data-tilt="1"><img src="space-air/sa-greg.jpg" alt="An astronaut on a spacewalk holding a Space Air jar above the Earth" loading="lazy" width="1600" height="900"></div>
+  <div class="photo tilt" data-tilt="1"><video id="gregVid" src="space-air/sa-greg.mp4" poster="space-air/sa-greg-poster.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Greg the astronaut on a spacewalk, holding up a Space Air jar above the Earth"></video></div>
   <div>
     <span class="tag">Meet Greg</span>
     <h2>How it's harvested</h2>
@@ -480,6 +480,8 @@ if(!reduce){addEventListener('scroll',ask,{passive:true});addEventListener('resi
 $('apparel').innerHTML=apparel.map((a,i)=>`<article class="ap"><img src="${IMG}${a[1]}.jpg" alt="Someone wearing ${esc(a[0])}" loading="lazy" width="900" height="1200"><div class="mbody"><h3>${esc(a[0])}</h3><p>${esc(a[3])}</p><fieldset><legend class="sr">Size</legend><div class="sizes">${SIZES.map((z,k)=>`<label><input type="radio" name="sz${i}" value="${z}"${z==='M'?' checked':''}><span>${z}</span></label>`).join('')}</div></fieldset><div class="mbuy"><span class="mprice">${money(a[2])}</span><button class="btn or" type="button" data-ap="${i}">Add to cart</button></div><p class="added" role="status"></p></div></article>`).join('');
 $('apparel').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;const i=+b.dataset.ap,a=apparel[i],z=document.querySelector(`input[name=sz${i}]:checked`).value;
   addLine(a[0],'Size '+z,a[1],a[2],1);b.closest('.mbody').querySelector('.added').textContent=z==='XXL'?'Added in XXL. Roomy, like space.':'Added to cart in size '+z+'.'});
+// Greg's video plays only while it is on screen
+{const v=$('gregVid');if(v&&!reduce&&'IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}},{threshold:.3}).observe(v)}}
 showPrice();renderCart();
 }
 </script>
