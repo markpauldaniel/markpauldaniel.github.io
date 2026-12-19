@@ -303,15 +303,15 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
       <p class="sub">Same nothing inside. Pick a lid and we'll take you to where it was harvested.</p>
       <p class="altread" aria-hidden="true">Altitude <b id="altRead">100 km</b></p>
       <div class="lidlist" id="lidlist" role="group" aria-label="Lid colors by altitude">
-        <button type="button" aria-pressed="false" data-y=".12" data-img="sa-jar-rust" data-km="225000000" data-name="Martian Reserve"><i style="background:var(--rust)"></i><span><b>Martian Reserve</b>Mars</span></button>
-        <button type="button" aria-pressed="false" data-y=".31" data-img="sa-jar-lav" data-km="384400" data-name="Nebula"><i style="background:var(--lav)"></i><span><b>Nebula</b>The Moon</span></button>
-        <button type="button" aria-pressed="false" data-y=".49" data-img="sa-jar-sage" data-km="35786" data-name="Atmosphere"><i style="background:var(--sage)"></i><span><b>Atmosphere</b>Geostationary</span></button>
+        <button type="button" aria-pressed="false" data-y=".12" data-img="sa-jar-rust-stone" data-km="225000000" data-name="Martian Reserve"><i style="background:var(--rust)"></i><span><b>Martian Reserve</b>Mars</span></button>
+        <button type="button" aria-pressed="false" data-y=".31" data-img="sa-jar-lav-stone" data-km="384400" data-name="Nebula"><i style="background:var(--lav)"></i><span><b>Nebula</b>The Moon</span></button>
+        <button type="button" aria-pressed="false" data-y=".49" data-img="sa-jar-sage-stone" data-km="35786" data-name="Atmosphere"><i style="background:var(--sage)"></i><span><b>Atmosphere</b>Geostationary</span></button>
         <button type="button" aria-pressed="false" data-y=".67" data-img="sa-jar-teal" data-km="400" data-name="Original"><i style="background:var(--ink)"></i><span><b>Original</b>Low Earth orbit</span></button>
-        <button type="button" aria-pressed="true" data-y=".88" data-img="sa-jar-sky" data-km="100" data-name="Classic Vacuum"><i style="background:var(--sky)"></i><span><b>Classic Vacuum</b>Edge of space</span></button>
+        <button type="button" aria-pressed="true" data-y=".88" data-img="sa-jar-sky-stone" data-km="100" data-name="Classic Vacuum"><i style="background:var(--sky)"></i><span><b>Classic Vacuum</b>Edge of space</span></button>
       </div>
     </div>
     <div class="jarstage">
-      <button class="jarcard" id="jarCard" type="button" aria-label="Go up one altitude"><img id="jarImg" src="space-air/sa-jar-sky.jpg" alt="Classic Vacuum jar with a dusty blue lid" width="900" height="900"></button>
+      <button class="jarcard" id="jarCard" type="button" aria-label="Go up one altitude"><img id="jarImg" src="space-air/sa-jar-sky-stone.jpg" alt="Classic Vacuum jar with a dusty blue lid" width="900" height="900"></button>
       <p class="jarcap" id="jarCap" aria-live="polite">Classic Vacuum · harvested at 100 km</p>
     </div>
   </div>
@@ -406,7 +406,7 @@ const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!
 const IMG='space-air/';
 
 const sizes=[['Pint','16 oz of nothing',0],['Quart','32 oz of nothing',20],['Family Size Vacuum','Feeds 4 to 6 nobodies',60]];
-const alts=[['Edge of Space','100 km · Classic Vacuum lid',-10,'#A8C6D6','sa-jar-sky'],['Low Earth Orbit','400 km · Original lid',0,'#0D3036','sa-jar-teal'],['Geostationary','35,786 km · Atmosphere lid',150,'#9FB4A2','sa-jar-sage'],['The Moon','Technically still nothing · Nebula lid',400,'#C5B9CD','sa-jar-lav'],['Martian Reserve','225 million km, give or take · Mars lid',650,'#C86D51','sa-jar-rust']];
+const alts=[['Edge of Space','100 km · Classic Vacuum lid',-10,'#A8C6D6','sa-jar-sky-stone'],['Low Earth Orbit','400 km · Original lid',0,'#0D3036','sa-jar-teal'],['Geostationary','35,786 km · Atmosphere lid',150,'#9FB4A2','sa-jar-sage-stone'],['The Moon','Technically still nothing · Nebula lid',400,'#C5B9CD','sa-jar-lav-stone'],['Martian Reserve','225 million km, give or take · Mars lid',650,'#C86D51','sa-jar-rust-stone']];
 const addons=[['Gift wrap','Wrapped in a premium layer of more nothing',4.99],['Certificate of authenticity','Hand-signed by Greg, mostly',9.99],['Protection plan','Covers accidental loss of contents',14.99],['Engraved lid','Your name, next to nothing',7.99],['Emotional support jar','A second, smaller jar to keep it company',12.99]];
 const bcolors=[['Deep Void Teal','#0D3036'],['Sage','#9FB4A2'],['Mars Rust','#C86D51'],['Nebula Lavender','#C5B9CD']];
 const apparel=[['The A Long Sleeve','sa-longsleeve',38,'Deep Void Teal, with a small A on the chest for people who like their nothing understated.'],['The Big A Tee','sa-tee',32,'Sage, with one very large A. It stands for Air. Or Astronaut. Or Awesome. We are not telling.'],['The Space Air Hoodie','sa-hoodie',64,'Heavyweight cream fleece with the full wordmark. Fully breathable, unlike our product.']];
