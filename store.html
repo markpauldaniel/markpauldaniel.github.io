@@ -20,7 +20,7 @@
 :root{color-scheme:light;--bg:#FFFFFF;--cream:#F8F4EC;--ink:#0D3036;--mut:#4d6a6e;--night:#0D3036;--or:#EBB77D;--sage:#9FB4A2;--sky:#A8C6D6;--rust:#C86D51;--lav:#C5B9CD;--line:rgba(13,48,54,.13)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.leave[open] .leave-body{animation:none}.leave-arrow{transition:none}html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -128,6 +128,42 @@ legend{font-weight:600;margin-bottom:8px}
 .rev p{margin:10px 0 12px;font-size:17px}
 .rev cite{font-style:normal;font-weight:600}
 .rev cite span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.leave{margin-top:28px;background:var(--ink);color:#fff;border-radius:22px}
+.leave summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(22px,4vw,40px);font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);border-radius:22px}
+.leave summary::-webkit-details-marker{display:none}
+.leave summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.leave-arrow{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--or);color:var(--ink);transition:transform .35s ease}
+.leave summary:hover .leave-arrow{transform:translateY(2px)}
+.leave[open] summary .leave-arrow{transform:rotate(180deg)}
+.leave[open] summary:hover .leave-arrow{transform:rotate(180deg) translateY(2px)}
+.leave-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);padding:4px clamp(22px,4vw,40px) clamp(22px,4vw,40px)}
+.leave[open] .leave-body{animation:leaveIn .4s ease}
+@keyframes leaveIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.leave h3{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3vw,36px);margin:0 0 10px;color:#fff}
+.leave-intro p{margin:0;color:rgba(255,255,255,.78);font-size:17px}
+.leave-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.leave-form .full{grid-column:1/-1}
+.leave .fld{display:grid;gap:6px;font-weight:600;font-size:14px}
+.leave .fld em{font-style:normal;font-weight:400;color:rgba(255,255,255,.6)}
+.leave input,.leave textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--cream);border:2px solid transparent;border-radius:12px;padding:11px 14px;width:100%;box-sizing:border-box;resize:vertical}
+.leave input:focus,.leave textarea:focus{outline:none;border-color:var(--or)}
+.leave ::placeholder{color:#8a9a9c}
+.rate{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.rate legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px;width:100%}
+.starpick{display:inline-flex;flex-direction:row-reverse}
+.starpick input{position:absolute;opacity:0;width:1px;height:1px}
+.starpick label{font-size:34px;line-height:1;padding:0 3px;cursor:pointer;color:rgba(255,255,255,.25);transition:color .15s,transform .15s}
+.starpick input:checked~label,.starpick label:hover,.starpick label:hover~label{color:var(--or)}
+.starpick label:hover{transform:scale(1.15)}
+.starpick input:focus-visible+label{outline:2px solid var(--or);outline-offset:2px;border-radius:4px}
+.ratenote{color:rgba(255,255,255,.7);font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.leave-go{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.revmsg{margin:0;font-size:15px;color:rgba(255,255,255,.85)}
+.revmsg.ok{color:var(--or);font-weight:600}
+.leave-done{grid-column:1/-1;text-align:center;padding:20px 0}
+.leave-done b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;margin-bottom:6px}
+@media(max-width:900px){.leave-body,.leave-form{grid-template-columns:minmax(0,1fr)}}
 .faq details{border-bottom:1px solid var(--line);padding:6px 0}
 .faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
@@ -408,6 +444,34 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Gave one at my uncle’s retirement party. He held it up and said ‘what is this.’ Best night of my life.”</p><cite>A nephew<span>Verified gifter</span></cite></div>
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★☆</div><p>“Took off one star because I opened it to check and now it’s just a jar.”</p><cite>A cautionary tale<span>Former owner of space air</span></cite></div>
   </div>
+  <details class="leave" id="leave">
+    <summary><span>Leave a review</span><i class="leave-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></summary>
+    <div class="leave-body">
+    <div class="leave-intro">
+      <p>Tried nothing lately? Tell us how it went. The best reviews get added to the wall above. Greg reads every one, slowly.</p>
+    </div>
+    <form class="leave-form" id="revForm" action="https://formspree.io/f/xzegjokz" method="POST">
+      <fieldset class="rate">
+        <legend>Your rating</legend>
+        <div class="starpick">
+          <input type="radio" id="r5" name="rating" value="5 stars" checked><label for="r5" title="5 stars">★</label>
+          <input type="radio" id="r4" name="rating" value="4 stars"><label for="r4" title="4 stars">★</label>
+          <input type="radio" id="r3" name="rating" value="3 stars"><label for="r3" title="3 stars">★</label>
+          <input type="radio" id="r2" name="rating" value="2 stars"><label for="r2" title="2 stars">★</label>
+          <input type="radio" id="r1" name="rating" value="1 star"><label for="r1" title="1 star">★</label>
+        </div>
+        <span class="ratenote" id="rateNote" aria-live="polite">5 stars. Correct answer.</span>
+      </fieldset>
+      <label class="fld full"><span>Your review</span><textarea name="review" rows="4" required maxlength="600" placeholder="It was exactly as empty as I hoped."></textarea></label>
+      <label class="fld"><span>Your name</span><input name="name" required maxlength="60" placeholder="Who are you?" autocomplete="name"></label>
+      <label class="fld"><span>Your title</span><input name="title" maxlength="60" placeholder="Verified, probably"></label>
+      <label class="fld full"><span>Email <em>(optional, in case we reply)</em></span><input type="email" name="email" maxlength="120" placeholder="you@example.com" autocomplete="email"></label>
+      <input type="hidden" name="_subject" value="New Space Air review ⭐">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="full leave-go"><button class="btn or" type="submit" id="revBtn">Submit review</button><p class="revmsg" id="revMsg" role="status"></p></div>
+    </form>
+    </div>
+  </details>
 </div></section>
 
 <section class="sec alt faq" id="faq"><div class="wrap">
@@ -501,6 +565,15 @@ document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.track')
   tr.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')x0=e.clientX});
   tr.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){go(Math.max(0,Math.min(imgs.length-1,cur+(e.clientX<x0?1:-1))));x0=-1;setTimeout(()=>x0=null,0)}else x0=null},{passive:true});
 });
+// leave a review: star notes + Formspree submit
+{const f=$('revForm'),note=$('rateNote'),btn=$('revBtn'),msg=$('revMsg');
+ const notes={'5 stars':'5 stars. Correct answer.','4 stars':'4 stars. Greg will be fine. Eventually.','3 stars':'3 stars. Bold.','2 stars':'2 stars. Greg is going to need a minute.','1 star':'1 star. Greg is crying in zero gravity.'};
+ f.querySelectorAll('input[name=rating]').forEach(r=>r.addEventListener('change',()=>note.textContent=notes[r.value]));
+ f.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='Sending…';msg.className='revmsg';msg.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+   if(!r.ok)throw 0;
+   f.innerHTML='<div class="leave-done" role="status"><b>Review received.</b>Greg is reading it now, slowly. Thanks for taking the time to review nothing.</div>'}
+  catch(_){btn.disabled=false;btn.textContent='Submit review';msg.textContent='That didn’t go through. Try again in a moment, or email markpauldaniel@gmail.com.'}})}
 $('addCan').addEventListener('click',e=>{addLine('Space Air Grad Edition','6-pack · Smart choices only','sa-grad-stone',24.99,1);e.target.textContent='Added! Add another · $24.99'});
 $('addBaby').addEventListener('click',e=>{addLine('Space Air Baby','8 oz bottle · Future astronaut','sa-baby-shower',19.99,1);e.target.textContent='Added! Add another · $19.99'});
 $('addBottle').addEventListener('click',e=>{const c=bcolors[sel('bcolor')][0];addLine('Space Air Bottle',c+' · Keeps nothing cold','sa-bottles',34.99,1);e.target.textContent='Added! Add another · $34.99'});
