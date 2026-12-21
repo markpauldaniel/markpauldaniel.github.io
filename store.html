@@ -379,9 +379,9 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
     <article class="mcard">
       <div class="photo gal"><div class="track" tabindex="0" aria-label="Photos, swipe or use the dots"><img src="space-air/sa-baby-shower.jpg" alt="A boxed Space Air Baby bottle on the table at a baby shower" loading="lazy" width="1600" height="900"><img src="space-air/sa-baby-couch.jpg" alt="A Space Air Baby bottle with a teal cap resting on a cream sofa" loading="lazy" width="1600" height="900"></div><div class="dots" role="group" aria-label="Choose photo"></div></div>
       <div class="mbody">
-        <span class="tag">Gains from day one</span>
+        <span class="tag">Little astronauts</span>
         <h3>Space Air Baby</h3>
-        <p>Why wait to start lifting? Every bottle is pre-filled with zero-calorie, zero-carb, competition-grade nothing, and just holding it counts as a workout. Your little one will be the strongest kid in the nursery.</p>
+        <p>They've got to learn about space sometime, and it's never too early to start. Every bottle comes pre-filled with genuine outer space, so your little one can study the cosmos up close before they can even say "astronaut." Smartest kid in the nursery. Probably.</p>
         <p class="fine">Please also feed your baby actual food. Greg insists.</p>
         <div class="mbuy"><span class="mprice">$19.99</span><button class="btn or" type="button" id="addBaby">Add to cart</button></div>
       </div>
@@ -499,7 +499,7 @@ document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.track')
   tr.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){go(Math.max(0,Math.min(imgs.length-1,cur+(e.clientX<x0?1:-1))));x0=-1;setTimeout(()=>x0=null,0)}else x0=null},{passive:true});
 });
 $('addCan').addEventListener('click',e=>{addLine('Space Air Grad Edition','6-pack · Smart choices only','sa-grad-stone',24.99,1);e.target.textContent='Added! Add another · $24.99'});
-$('addBaby').addEventListener('click',e=>{addLine('Space Air Baby','8 oz bottle · Gains from day one','sa-baby-shower',19.99,1);e.target.textContent='Added! Add another · $19.99'});
+$('addBaby').addEventListener('click',e=>{addLine('Space Air Baby','8 oz bottle · Future astronaut','sa-baby-shower',19.99,1);e.target.textContent='Added! Add another · $19.99'});
 $('addBottle').addEventListener('click',e=>{const c=bcolors[sel('bcolor')][0];addLine('Space Air Bottle',c+' · Keeps nothing cold','sa-bottles',34.99,1);e.target.textContent='Added! Add another · $34.99'});
 let lastFocus=null;
 const openCart=()=>{lastFocus=document.activeElement;$('cart').classList.add('open');$('cart').setAttribute('aria-hidden','false');$('scrim').style.display='block';$('done').textContent='';$('closeCart').focus()};
