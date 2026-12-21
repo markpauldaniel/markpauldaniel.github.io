@@ -183,9 +183,21 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 .mcard{background:var(--cream);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .mcard .photo{border-radius:0}
 .mcard .photo img{aspect-ratio:16/9;object-fit:cover}
+.gal{position:relative}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .track:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.gal .track img{flex:0 0 100%;scroll-snap-align:start;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.gal .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:2px}
+.gal .dots button{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center}
+.gal .dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1.5px rgba(13,48,54,.35),0 1px 4px rgba(0,0,0,.25);transition:background .2s,transform .2s}
+.gal .dots button[aria-current=true]::before{background:#fff;transform:scale(1.25)}
+.gal .dots button:focus-visible::before{outline:3px solid var(--or);outline-offset:2px}
 .mbody{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
 .mbody h3{font-size:28px;margin-bottom:8px}
 .mbody p{margin:0 0 16px;color:var(--mut)}
+.mbody p.fine{margin-top:-8px;font-size:13px;font-style:italic}
+.mprice small{font-size:.55em;font-weight:600;color:var(--mut)}
 .mbody .tag{align-self:flex-start}
 .mbuy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mprice{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px}
@@ -243,7 +255,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   <section class="product">
     <div class="gallery">
       <div class="main" id="main" role="button" tabindex="0" aria-label="The jar. Click to give it a shake."><img id="mainImg" src="space-air/sa-jar-teal.jpg" alt="An empty Space Air jar with a teal lid on a stone pedestal" width="900" height="900"><div class="say" id="say" aria-live="polite"></div><span class="tip" id="tip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 4l-2 2M18 4l2 2M12 2v3M8 21l8-0M7 9h10l-1 10H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Click the jar to give it a shake</span></div>
-      <div class="gbtns"><a class="btn" href="#lids">See other styles ↓</a></div>
+      <div class="gbtns"><a class="btn" href="#more">See other styles ↓</a></div>
     </div>
     <div class="info">
       <div class="crumb">Shop › Atmospheres › Extraterrestrial</div>
@@ -335,7 +347,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   <p class="sub">Same great nothing, in more shapes.</p>
   <div class="more">
     <article class="mcard">
-      <div class="photo"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"></div>
+      <div class="photo gal"><div class="track" tabindex="0" aria-label="Photos, swipe or use the dots"><img src="space-air/sa-togo.jpg" alt="Two friends laughing on a patio, each holding a Space Air carton" loading="lazy" width="1600" height="900"><img src="space-air/sa-togo-picnic.jpg" alt="A cream and a teal Space Air carton on a picnic blanket in a sunny meadow" loading="lazy" width="1600" height="900"></div><div class="dots" role="group" aria-label="Choose photo"></div></div>
       <div class="mbody">
         <span class="tag">New</span>
         <h3>Space Air To Go</h3>
@@ -344,12 +356,32 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
       </div>
     </article>
     <article class="mcard">
-      <div class="photo"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"></div>
+      <div class="photo gal"><div class="track" tabindex="0" aria-label="Photos, swipe or use the dots"><img src="space-air/sa-bottles.jpg" alt="Four Space Air insulated bottles in teal, sage, rust and lavender" loading="lazy" width="1600" height="900"><img src="space-air/sa-bottle-creek.jpg" alt="A lavender Space Air bottle resting on a rock in a mountain creek" loading="lazy" width="1600" height="900"></div><div class="dots" role="group" aria-label="Choose photo"></div></div>
       <div class="mbody">
         <h3>The Space Air Bottle</h3>
         <p>Double-walled, vacuum-insulated stainless steel. Keeps nothing cold for 24 hours and nothing hot for 12.</p>
         <fieldset><legend>Color</legend><div class="opts" id="bcolor"></div></fieldset>
         <div class="mbuy"><span class="mprice">$34.99</span><button class="btn or" type="button" id="addBottle">Add to cart</button></div>
+      </div>
+    </article>
+    <article class="mcard">
+      <div class="photo gal"><div class="track" tabindex="0" aria-label="Photos, swipe or use the dots"><img src="space-air/sa-grad-stone.jpg" alt="Teal and sage Space Air Grad Edition cans on a stone block next to a tiny graduation cap" loading="lazy" width="1600" height="900"><img src="space-air/sa-grad-library.jpg" alt="Grad Edition cans on a leather library desk, the teal one wearing a tiny graduation cap, next to a rolled diploma" loading="lazy" width="1600" height="900"></div><div class="dots" role="group" aria-label="Choose photo"></div></div>
+      <div class="mbody">
+        <span class="tag">Grad season</span>
+        <h3>Space Air Grad Edition</h3>
+        <p>Celebrate responsibly. Your graduate just spent four years filling their head with knowledge, so reward them with a can of absolutely nothing. 0% alcohol. 0% sugar. 0% bad decisions. Smart choices only, scholar.</p>
+        <p class="fine">Tiny graduation cap included. Tassel goes on the right.</p>
+        <div class="mbuy"><span class="mprice">$24.99 <small>6-pack</small></span><button class="btn or" type="button" id="addCan">Add to cart</button></div>
+      </div>
+    </article>
+    <article class="mcard">
+      <div class="photo gal"><div class="track" tabindex="0" aria-label="Photos, swipe or use the dots"><img src="space-air/sa-baby-shower.jpg" alt="A boxed Space Air Baby bottle on the table at a baby shower" loading="lazy" width="1600" height="900"><img src="space-air/sa-baby-couch.jpg" alt="A Space Air Baby bottle with a teal cap resting on a cream sofa" loading="lazy" width="1600" height="900"></div><div class="dots" role="group" aria-label="Choose photo"></div></div>
+      <div class="mbody">
+        <span class="tag">Gains from day one</span>
+        <h3>Space Air Baby</h3>
+        <p>Why wait to start lifting? Every bottle is pre-filled with zero-calorie, zero-carb, competition-grade nothing, and just holding it counts as a workout. Your little one will be the strongest kid in the nursery.</p>
+        <p class="fine">Please also feed your baby actual food. Greg insists.</p>
+        <div class="mbuy"><span class="mprice">$19.99</span><button class="btn or" type="button" id="addBaby">Add to cart</button></div>
       </div>
     </article>
   </div>
@@ -366,8 +398,8 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
   <div class="reviews">
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Finally, something as quiet as me. We sit together for hours.”</p><cite>A pet rock<span>Verified owner</span></cite></div>
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Bought this for my dog and he absolutely loves it. He has not stopped staring at it since Tuesday.”</p><cite>A dog owner<span>The dog declined to comment</span></cite></div>
-    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“We have a problem. We can’t stop opening them.”</p><cite>Houston<span>Ground control</span></cite></div>
-    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Bought three. They’re my favorite thing I can’t see, after myself.”</p><cite>Someone’s imaginary friend<span>Verified, probably</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Taught him everything he knows. Mostly how to hold a jar.”</p><cite>Neil<span>Really strong arms</span></cite></div>
+    <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“I’ve spent 30 years looking into space. Finally, I can hold it.”</p><cite>An astronomer<span>PhD in looking up</span></cite></div>
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★★</div><p>“Gave one at my uncle’s retirement party. He held it up and said ‘what is this.’ Best night of my life.”</p><cite>A nephew<span>Verified gifter</span></cite></div>
     <div class="rev" style="background:var(--cream)"><div class="st">★★★★☆</div><p>“Took off one star because I opened it to check and now it’s just a jar.”</p><cite>A cautionary tale<span>Former owner of space air</span></cite></div>
   </div>
@@ -452,6 +484,20 @@ $('add').addEventListener('click',()=>{const a=alts[sel('alt')],ad=picked().map(
   addLine('Space Air, '+sizes[sel('size')][0],a[0]+(ad.length?' · With '+ad.join(', '):''),a[4],unit(),qty);
   shake();speak('*nothing comes out*');note(`Added ${qty} jar${qty>1?'s':''} of nothing to your cart.`)});
 $('addCarton').addEventListener('click',e=>{addLine('Space Air To Go','Carton · Spout: do not open','sa-togo',12.99,1);e.target.textContent='Added! Add another · $12.99'});
+// product galleries: swipe, click the photo, or tap a dot
+document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.track'),imgs=[...tr.children],dots=g.querySelector('.dots');let cur=0,raf=0;
+  dots.innerHTML=imgs.map((_,i)=>`<button type="button" aria-label="Photo ${i+1} of ${imgs.length}"${i?'':' aria-current="true"'}></button>`).join('');
+  let x0=null;const ds=[...dots.children],mark=i=>{cur=i;ds.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
+  const go=i=>{tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'});mark(i)};
+  ds.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+  imgs.forEach(im=>{im.draggable=false;im.addEventListener('click',()=>{if(x0===-1)return;go((cur+1)%imgs.length)})});
+  tr.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(Math.round(tr.scrollLeft/tr.clientWidth)))},{passive:true});
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(imgs.length-1,cur+1))}if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur-1))}});
+  tr.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')x0=e.clientX});
+  tr.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){go(Math.max(0,Math.min(imgs.length-1,cur+(e.clientX<x0?1:-1))));x0=-1;setTimeout(()=>x0=null,0)}else x0=null},{passive:true});
+});
+$('addCan').addEventListener('click',e=>{addLine('Space Air Grad Edition','6-pack · Smart choices only','sa-grad-stone',24.99,1);e.target.textContent='Added! Add another · $24.99'});
+$('addBaby').addEventListener('click',e=>{addLine('Space Air Baby','8 oz bottle · Gains from day one','sa-baby-shower',19.99,1);e.target.textContent='Added! Add another · $19.99'});
 $('addBottle').addEventListener('click',e=>{const c=bcolors[sel('bcolor')][0];addLine('Space Air Bottle',c+' · Keeps nothing cold','sa-bottles',34.99,1);e.target.textContent='Added! Add another · $34.99'});
 let lastFocus=null;
 const openCart=()=>{lastFocus=document.activeElement;$('cart').classList.add('open');$('cart').setAttribute('aria-hidden','false');$('scrim').style.display='block';$('done').textContent='';$('closeCart').focus()};
