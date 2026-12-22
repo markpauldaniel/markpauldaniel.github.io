@@ -264,7 +264,7 @@ footer nav a{text-decoration:none;font-weight:600}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap side">
-  <div class="tile t1 rv"><span class="lab" style="color:#0d3a2e">Side project · Coming soon</span><h3>Ruin Treasure, online</h3><p>My senior-project board game, rebuilt for the browser. Grab a room code, roll, steal and dodge your way to the most coins.</p><button type="button" class="btn pri" id="rtLearn" style="margin-top:6px">Learn more →</button></div>
+  <div class="tile t1 rv"><span class="lab" style="color:#0d3a2e">Side project · Now in beta</span><h3>Ruin Treasure, online</h3><p>My senior-project board game, rebuilt for the browser. Grab a room code, roll, steal and dodge your way to the most coins.</p><button type="button" class="btn pri" id="rtLearn" style="margin-top:6px">Learn more →</button></div>
   <div class="tile t2 rv"><span class="lab" style="color:#5a3d00">Fun fact</span><h3>Tacos are awesome</h3><p>A great taco takes real effort, and so does great design. Talk to me about bringing your idea to life.</p></div>
 </div></section>
 
@@ -361,7 +361,7 @@ const lb=document.getElementById('lb'),lbm=document.getElementById('lb-m'),info=
 const show=m=>{lbm.style.background=m.bg;lbm.innerHTML=media(m,true);const v=lbm.querySelector('video');if(v){if(m.full)v.muted=false;const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;v.play().catch(()=>{})})}};
 const pickList=(root,list,capSel,sel)=>root.querySelectorAll(sel+' button').forEach(b=>b.addEventListener('click',()=>{const it=list[+b.dataset.k];show(it.m);root.querySelector(capSel).textContent=it.c;root.querySelectorAll(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 const ruinHTML=w=>`<div class="slides">
-  <div class="slide" id="sA"><span class="lab">Video game · In the works</span><h3 id="lb-t">Ruin Treasure</h3>
+  <div class="slide" id="sA"><span class="lab">Video game · Now in beta</span><h3 id="lb-t">Ruin Treasure</h3>
     <p>The board game is being reimagined as a video game you can play on your phone or in a browser. Make a room, share the code, and start ruining your friends' treasure from the comfort of your couch.</p>
     <div class="acts"><button type="button" class="btn sea" id="rt-open">Enter the secret code</button></div>
     <form id="rt" hidden><input id="rt-code" aria-label="Secret code" autocomplete="off" placeholder="Secret code"><button class="btn sea" type="submit">Play</button></form><p class="msg" id="rt-msg" role="status"></p>
