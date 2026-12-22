@@ -264,7 +264,7 @@ footer nav a{text-decoration:none;font-weight:600}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap side">
-  <div class="tile t1 rv"><span class="lab" style="color:#0d3a2e">Side project · Coming soon</span><h3>Ruin Treasure, online</h3><p>My senior-project board game, rebuilt for the browser. Grab a room code, roll, steal and dodge your way to the most coins.</p></div>
+  <div class="tile t1 rv"><span class="lab" style="color:#0d3a2e">Side project · Coming soon</span><h3>Ruin Treasure, online</h3><p>My senior-project board game, rebuilt for the browser. Grab a room code, roll, steal and dodge your way to the most coins.</p><button type="button" class="btn pri" id="rtLearn" style="margin-top:6px">Learn more →</button></div>
   <div class="tile t2 rv"><span class="lab" style="color:#5a3d00">Fun fact</span><h3>Tacos are awesome</h3><p>A great taco takes real effort, and so does great design. Talk to me about bringing your idea to life.</p></div>
 </div></section>
 
@@ -427,6 +427,7 @@ const openGame=(x,y)=>{
   addEventListener('keydown',esc,true);back.addEventListener('click',close);
   wipe(pg,x,y,false,()=>{back.focus();if(GAME_URL)go=setTimeout(()=>{location.href=GAME_URL},reduce?600:1400)})};
 const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';lbm.onclick=null;lbm.classList.remove('rt-click');document.body.style.overflow='';if(opener)opener.focus()};
+document.getElementById('rtLearn').addEventListener('click',()=>{const i=works.findIndex(w=>w.ruin);if(i>-1)openLb(i)});
 document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
 document.getElementById('lb-x').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
