@@ -281,6 +281,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 @media(max-width:600px){nav a{display:none}.brand img{height:38px}.say{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.main.shake>img,.tip{animation:none}#cart{transition:none}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="568cb72e-c7ff-487d-bcad-098c56786065" data-domains="markpauldaniel.com,www.markpauldaniel.com"></script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -288,7 +289,7 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 <header><div class="wrap bar">
   <a class="brand" href="#top" id="top"><img src="space-air/space-air-logo.png" alt="Space Air Co." width="82" height="46"></a>
   <nav aria-label="Store"><a href="#harvest">Meet Greg</a><a href="#lids">Lids</a><a href="#more">More</a><a href="#merch">Merch</a><a href="#faq">FAQ</a></nav>
-  <button id="cartBtn" type="button" aria-controls="cart">Cart<span id="count">0</span></button>
+  <button id="cartBtn" data-track="Open cart" type="button" aria-controls="cart">Cart<span id="count">0</span></button>
 </div></header>
 
 <main class="wrap">
@@ -500,6 +501,9 @@ footer button.link:focus-visible{outline:3px solid var(--or)}
 </aside>
 
 <script>
+
+// analytics: count clicks in Umami (cookieless, no recordings)
+const track=(n,d)=>{try{if(window.umami&&umami.track)umami.track(n.slice(0,50),d)}catch(_){}};
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
@@ -529,7 +533,7 @@ const show=(file,alt)=>{if(mainImg.getAttribute('src')===IMG+file+'.jpg')return;
 document.querySelectorAll('#adds input').forEach(c=>c.addEventListener('change',()=>{showPrice();
   const v=+c.value;note(c.checked&&v===2?'Good news: the contents have never been lost. Bad news: there are no contents.':c.checked&&v===4?'The emotional support jar is also empty. They understand each other.':'')}));
 document.querySelectorAll('#size input,#alt input').forEach(r=>r.addEventListener('change',()=>{showPrice();
-  if(r.name==='alt'){const a=alts[+r.value];show(a[4],'A Space Air jar with the '+a[1].split('· ')[1]);note({'0':'Edge of Space: technically barely space, so we knocked ten dollars off.','3':'Moon air: harvested at night, so it is extra dark nothing.','4':'Martian Reserve: aged on the red planet for 4.6 billion years. Still nothing.'}[r.value]||'')}else note('')}));
+  if(r.name==='alt'){const a=alts[+r.value];track('Altitude: '+a[0]);show(a[4],'A Space Air jar with the '+a[1].split('· ')[1]);note({'0':'Edge of Space: technically barely space, so we knocked ten dollars off.','3':'Moon air: harvested at night, so it is extra dark nothing.','4':'Martian Reserve: aged on the red planet for 4.6 billion years. Still nothing.'}[r.value]||'')}else note('')}));
 let qty=1;
 const setQty=n=>{qty=Math.max(1,Math.min(99,n));$('qty').textContent=qty;note(qty>=10?'Whoa there, astronaut. That is a lot of nothing.':'')};
 $('minus').addEventListener('click',()=>setQty(qty-1));$('plus').addEventListener('click',()=>setQty(qty+1));
@@ -539,7 +543,7 @@ const main=$('main'),say=$('say');let sayT=0,pokes=0;
 const lines=['Still nothing in there.','Shaking it won\u2019t help.','Listen closely. That\u2019s the sound of the void.','You\u2019re letting the nothing settle.','Greg worked hard on this one.'];
 const speak=t=>{say.textContent=t;say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),2200)};
 const shake=()=>{if(reduce)return;main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
-const poke=()=>{pokes++;shake();speak(pokes===7?'Okay, fine: you found the secret. It\u2019s also nothing.':lines[(pokes-1)%lines.length])};
+const poke=()=>{pokes++;if(pokes===1)track('Jar shaken');if(pokes===7)track('Jar secret found');shake();speak(pokes===7?'Okay, fine: you found the secret. It\u2019s also nothing.':lines[(pokes-1)%lines.length])};
 main.addEventListener('click',poke);main.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
 
 // cart
@@ -547,17 +551,24 @@ let cart=[];
 const renderCart=()=>{$('count').textContent=cart.reduce((a,l)=>a+l.q,0);
   $('lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><img src="${IMG}${l.img}.jpg" alt=""><div><b>${esc(l.name)}</b><span>${esc(l.detail)} · Qty ${l.q}</span><br><button class="rm" type="button" data-i="${i}">Remove</button></div><div class="amt">${money(l.p*l.q)}</div></div>`).join(''):'<p class="empty">Your cart is empty. Ironically, this is the only time it has had something in common with our product.</p>';
   $('total').textContent=money(cart.reduce((a,l)=>a+l.p*l.q,0));$('checkout').disabled=!cart.length};
-const addLine=(name,detail,img,p,q)=>{const hit=cart.find(l=>l.name===name&&l.detail===detail);if(hit)hit.q+=q;else cart.push({name,detail,img,p,q});renderCart()};
+const addLine=(name,detail,img,p,q)=>{track('Add to cart: '+name);const hit=cart.find(l=>l.name===name&&l.detail===detail);if(hit)hit.q+=q;else cart.push({name,detail,img,p,q});renderCart()};
 $('lines').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);renderCart()});
 $('add').addEventListener('click',()=>{const a=alts[sel('alt')],ad=picked().map(x=>x[0]);
   addLine('Space Air, '+sizes[sel('size')][0],a[0]+(ad.length?' · With '+ad.join(', '):''),a[4],unit(),qty);
   shake();speak('*nothing comes out*');note(`Added ${qty} jar${qty>1?'s':''} of nothing to your cart.`)});
 $('addCarton').addEventListener('click',e=>{addLine('Space Air To Go','Carton · Spout: do not open','sa-togo',12.99,1);e.target.textContent='Added! Add another · $12.99'});
+// every other button and link: 'Click: <label>' so Umami ranks what people click most
+document.addEventListener('click',e=>{const el=e.target.closest('a,button,summary');if(!el||el.matches('#lidlist button,[id^=add],#greg,#checkout,#revBtn,.gal .dots button,#minus,#plus,#closeCart'))return;
+  const t=(el.dataset.track||el.getAttribute('aria-label')||el.textContent||(el.querySelector('img')||{}).alt||'').replace(/\s+/g,' ').trim();
+  if(!t||/^(Add to cart|Added)/.test(t))return;
+  const where=el.closest('footer')?'Footer: ':el.closest('header')?'Nav: ':el.closest('#faq')?'FAQ: ':'';
+  track('Click: '+where+t)},true);
+
 // product galleries: swipe, click the photo, or tap a dot
 document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.track'),imgs=[...tr.children],dots=g.querySelector('.dots');let cur=0,raf=0;
   dots.innerHTML=imgs.map((_,i)=>`<button type="button" aria-label="Photo ${i+1} of ${imgs.length}"${i?'':' aria-current="true"'}></button>`).join('');
   let x0=null;const ds=[...dots.children],mark=i=>{cur=i;ds.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
-  const go=i=>{tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'});mark(i)};
+  const go=i=>{if(i!==cur)track('Gallery: '+(g.closest('.mcard').querySelector('h3')||{}).textContent);tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'});mark(i)};
   ds.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
   imgs.forEach(im=>{im.draggable=false;im.addEventListener('click',()=>{if(x0===-1)return;go((cur+1)%imgs.length)})});
   tr.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(Math.round(tr.scrollLeft/tr.clientWidth)))},{passive:true});
@@ -572,7 +583,7 @@ document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.track')
  f.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='Sending…';msg.className='revmsg';msg.textContent='';
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
    if(!r.ok)throw 0;
-   f.innerHTML='<div class="leave-done" role="status"><b>Review received.</b>Greg is reading it now, slowly. Thanks for taking the time to review nothing.</div>'}
+   track('Review submitted',{rating:(new FormData(f)).get('rating')});f.innerHTML='<div class="leave-done" role="status"><b>Review received.</b>Greg is reading it now, slowly. Thanks for taking the time to review nothing.</div>'}
   catch(_){btn.disabled=false;btn.textContent='Submit review';msg.textContent='That didn’t go through. Try again in a moment, or email markpauldaniel@gmail.com.'}})}
 $('addCan').addEventListener('click',e=>{addLine('Space Air Grad Edition','6-pack · Smart choices only','sa-grad-stone',24.99,1);e.target.textContent='Added! Add another · $24.99'});
 $('addBaby').addEventListener('click',e=>{addLine('Space Air Baby','8 oz bottle · Future astronaut','sa-baby-shower',19.99,1);e.target.textContent='Added! Add another · $19.99'});
@@ -582,9 +593,9 @@ const openCart=()=>{lastFocus=document.activeElement;$('cart').classList.add('op
 const closeCart=()=>{$('cart').classList.remove('open');$('cart').setAttribute('aria-hidden','true');$('scrim').style.display='none';if(lastFocus)lastFocus.focus()};
 $('cartBtn').addEventListener('click',openCart);$('closeCart').addEventListener('click',closeCart);$('scrim').addEventListener('click',closeCart);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cart').classList.contains('open'))closeCart()});
-$('checkout').addEventListener('click',()=>{const n=cart.reduce((a,l)=>a+l.q,0);cart=[];renderCart();
+$('checkout').addEventListener('click',()=>{track('Checkout');const n=cart.reduce((a,l)=>a+l.q,0);cart=[];renderCart();
   $('done').textContent=`Order complete! We charged you $0.00 for ${n} item${n>1?'s':''} of nothing. Nothing will ship in 3\u20135 business days.`});
-$('greg').addEventListener('click',()=>{$('gregMsg').textContent='Greg is currently in orbit. He will call you back in 6 to 8 months.'});
+$('greg').addEventListener('click',()=>{track('Contact Greg');$('gregMsg').textContent='Greg is currently in orbit. He will call you back in 6 to 8 months.'});
 
 // ---- motion ----
 // starfields with twinkling stars and meteors
@@ -644,7 +655,7 @@ if(!reduce){addEventListener('scroll',ask,{passive:true});addEventListener('resi
    read.textContent=fmt(km)};
  const swap=i=>{const L=lv[i];img.style.opacity=0;setTimeout(()=>{img.src=`space-air/${L.img}.jpg`;img.alt=`${L.name} jar`;img.style.opacity=1},reduce?0:220);
    cap.textContent=`${L.name} · harvested at ${fmt(L.km)}`};
- const go=i=>{if(i===cur&&anim===0)return;cur=i;btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));swap(i);
+ const go=i=>{if(i===cur&&anim===0)return;cur=i;track('Sky level: '+lv[i].name);btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));swap(i);
    const from=c,to=lim(lv[i].y);cancelAnimationFrame(anim);
    const k0=km,k1=lv[i].km;if(reduce){c=to;km=k1;render();anim=0;return}
    const dur=700+1700*Math.min(1,Math.abs(to-from)/.74),t0=performance.now();

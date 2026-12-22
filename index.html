@@ -197,6 +197,7 @@ footer nav a{text-decoration:none;font-weight:600}
 }
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.card .art svg,.btn{transition:none}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="568cb72e-c7ff-487d-bcad-098c56786065" data-domains="markpauldaniel.com,www.markpauldaniel.com"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -284,6 +285,9 @@ footer nav a{text-decoration:none;font-weight:600}
 <div id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t"><button class="x" id="lb-x" aria-label="Close">×</button><div class="box"><div class="media" id="lb-m"></div><div class="info"></div></div></div>
 
 <script>
+
+// analytics: count clicks in Umami (cookieless, no recordings)
+const track=(n,d)=>{try{if(window.umami&&umami.track)umami.track(n.slice(0,50),d)}catch(_){}};
 {
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -359,7 +363,7 @@ const ruinHTML=w=>`<div class="slides">
     <div class="acts"><a class="btn" href="${TRAILER}" target="_blank" rel="noopener">Watch the trailer ↗</a></div>
     <button type="button" class="flip l" data-to="a">← Back to the video game</button></div>
 </div>`;
-const openLb=i=>{const w=works[i];opener=document.activeElement;
+const openLb=i=>{const w=works[i];track('Open work: '+w.t);opener=document.activeElement;
   if(w.ruin){info.innerHTML=ruinHTML(w);show(w.m);
     const A=info.querySelector('#sA'),B=info.querySelector('#sB');
     info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:w.m);(toB?B:A).querySelector('.flip').focus()}));
@@ -367,7 +371,8 @@ const openLb=i=>{const w=works[i];opener=document.activeElement;
     const f=info.querySelector('#rt'),msg=info.querySelector('#rt-msg');
     info.querySelector('#rt-open').addEventListener('click',()=>{f.hidden=false;info.querySelector('#rt-code').focus()});
     f.addEventListener('submit',e=>{e.preventDefault();const ok=info.querySelector('#rt-code').value.replace(/[\s-]/g,'').toUpperCase()===GAME_CODE;
-      if(!ok){msg.textContent="That's not it. The ruins remain unruined.";return}
+      if(!ok){track('Ruin code: wrong');msg.textContent="That's not it. The ruins remain unruined.";return}
+      track('Ruin code: unlocked');
       msg.textContent='';const o=wipeOrigin(f.querySelector('button[type=submit]'));openGame(o.x,o.y)});
   }else{
     let h=`<span class="lab">${esc(w.l)}</span><h3 id="lb-t">${esc(w.t)}</h3><p>${esc(w.b)}</p>`;
@@ -386,7 +391,7 @@ const placePics={
   Georgia:{m:I('place-georgia','#5f8f2e',{fit:'cover',pos:'50% 40%'}),c:'A North Georgia waterfall in full spring green. The stairs to the top are also very real, and there are a lot of them.'}
 };
 document.querySelectorAll('#places button').forEach(b=>{const pp=placePics[b.textContent];if(!pp)return;b.classList.add('has');b.setAttribute('aria-label',b.textContent+': see a photo');
-  b.addEventListener('click',()=>{opener=b;info.innerHTML=`<span class="lab">A place that shaped the work</span><h3 id="lb-t">${esc(b.textContent)}</h3><p>${esc(pp.c)}</p>`;show(pp.m);lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()})});
+  b.addEventListener('click',()=>{track('Place photo: '+b.textContent);opener=b;info.innerHTML=`<span class="lab">A place that shaped the work</span><h3 id="lb-t">${esc(b.textContent)}</h3><p>${esc(pp.c)}</p>`;show(pp.m);lb.setAttribute('aria-labelledby','lb-t');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-x').focus()})});
 // game wipe: a circle from the click point turns turbulent and grows to fill the screen
 let lastPtr=null;addEventListener('pointerdown',e=>{lastPtr={x:e.clientX,y:e.clientY,t:performance.now()}},true);
 const wipeOrigin=btn=>{if(lastPtr&&performance.now()-lastPtr.t<1500)return lastPtr;const r=btn.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}};
@@ -424,13 +429,20 @@ if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(
 const moon=document.querySelector('.moon');let tick=false;
 if(!reduce)addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;moon.style.setProperty('--r',(scrollY*.25).toFixed(1)+'deg')})},{passive:true});
 
+// every other button and link: 'Click: <label>' so Umami ranks what people click most
+document.addEventListener('click',e=>{const el=e.target.closest('a,button,summary');if(!el||el.matches('.card,#places button,#f-btn,#lb-x'))return;
+  const t=(el.dataset.track||el.getAttribute('aria-label')||el.textContent||(el.querySelector('img')||{}).alt||'').replace(/\s+/g,' ').trim();
+  if(!t||/^(Add to cart|Added)/.test(t))return;
+  const where=el.closest('footer')?'Footer: ':el.closest('header')?'Nav: ':el.closest('#faq')?'FAQ: ':'';
+  track('Click: '+where+t)},true);
+
 // contact form: sends to Formspree without leaving the page
 {const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=document.getElementById('f-btn'),label=btn.textContent;
 f.addEventListener('submit',async e=>{e.preventDefault();
   if(f.elements._gotcha.value){ok.className='';ok.textContent='Got it!';f.reset();return}
   btn.disabled=true;btn.textContent='Sending…';ok.className='';ok.textContent='';
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    if(r.ok){f.reset();ok.textContent="Got it! I'll write back faster than a pumpkin meets candy corn."}
+    if(r.ok){track('Contact form sent');f.reset();ok.textContent="Got it! I'll write back faster than a pumpkin meets candy corn."}
     else{let msg='Something went sideways. Please try again, or email markpauldaniel@gmail.com.';try{const d=await r.json();if(d&&d.errors&&d.errors.length)msg=d.errors.map(x=>x.message).join(' ')}catch(_){}ok.className='err';ok.textContent=msg}
   }catch(_){ok.className='err';ok.textContent="That didn't send. Check your connection and try again, or email markpauldaniel@gmail.com."}
   btn.disabled=false;btn.textContent=label})}
