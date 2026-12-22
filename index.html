@@ -133,6 +133,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,248,247,.92);backdro
 #rtpage{position:fixed;inset:0;z-index:90;background:var(--or);color:#141516;display:grid;place-items:center;will-change:clip-path}
 #rtpage .back{position:absolute;top:16px;left:16px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #141516;background:transparent;color:#141516;font:700 15px Archivo,sans-serif;cursor:pointer}
 #rtpage .back:focus-visible{outline:3px solid #141516;outline-offset:3px}
+#rtpage .rtgo{text-align:center;padding:0 20px}
+#rtpage .rtk{margin:0 0 6px;font:700 14px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#rtpage h2{margin:0;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,8vw,96px);line-height:.95}
+#rtpage .rtm{margin:14px 0 22px;font-size:18px}
+#rtpage .rtplay{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:#141516;color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none}
+#rtpage .rtplay:focus-visible{outline:3px solid #141516;outline-offset:3px}
 #rtpage .ph{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(28px,5vw,56px);opacity:.18;text-align:center;padding:0 16px}
 #lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#eef1ef;color:#141516;font:700 22px Archivo,sans-serif;cursor:pointer}
 /* how */
@@ -293,7 +299,7 @@ document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Ruin Treasure gate: change these two at launch (a code on a static site hides the link but does not truly lock it)
-const GAME_CODE='4815162342',GAME_URL='',TRAILER='https://youtu.be/p-sSDKzufNo';
+const GAME_CODE='4815162342',GAME_URL='https://claude.ai/artifact/LGFaQX1Dd25MJmHJC8hKuZ',TRAILER='https://youtu.be/p-sSDKzufNo';
 // media: v = loop video, p = poster, full = version with sound, bg = fill colour, fit = how it sits in the pop-up, cfit = how it sits in its card
 const V=(v,bg,o={})=>({v,p:o.p||v,full:o.full,bg,fit:o.fit||'contain',cfit:o.cfit||'cover'}),I=(i,bg,o={})=>({i,bg,fit:o.fit||'contain',cfit:o.cfit||'cover',ext:o.ext||'jpg',pos:o.pos});
 const works=[
@@ -406,13 +412,13 @@ const wipe=(el,x,y,reverse,done)=>{
   requestAnimationFrame(step)};
 const openGame=(x,y)=>{
   const pg=document.createElement('div');pg.id='rtpage';pg.setAttribute('role','dialog');pg.setAttribute('aria-label','Ruin Treasure');
-  pg.innerHTML='<button type="button" class="back">← Back to the site</button><div class="ph">Ruin Treasure loads here</div>';
+  pg.innerHTML='<button type="button" class="back">← Back to the site</button><div class="rtgo"><p class="rtk">Code accepted</p><h2>Ruin Treasure</h2><p class="rtm" role="status">Entering the ruins…</p><a class="rtplay" href="'+GAME_URL+'">Play now →</a></div>';
   pg.style.clipPath='circle(0 at 0 0)';document.body.appendChild(pg);
   const back=pg.querySelector('.back');
-  const close=()=>{removeEventListener('keydown',esc,true);const r=back.getBoundingClientRect();wipe(pg,r.left+r.width/2,r.top+r.height/2,true,()=>pg.remove())};
+  let go=0;const close=()=>{clearTimeout(go);removeEventListener('keydown',esc,true);const r=back.getBoundingClientRect();wipe(pg,r.left+r.width/2,r.top+r.height/2,true,()=>pg.remove())};
   const esc=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};
   addEventListener('keydown',esc,true);back.addEventListener('click',close);
-  wipe(pg,x,y,false,()=>{if(GAME_URL){location.href=GAME_URL;return}back.focus()})};
+  wipe(pg,x,y,false,()=>{back.focus();if(GAME_URL)go=setTimeout(()=>{location.href=GAME_URL},reduce?600:1400)})};
 const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';document.body.style.overflow='';if(opener)opener.focus()};
 document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
 document.getElementById('lb-x').addEventListener('click',closeLb);
