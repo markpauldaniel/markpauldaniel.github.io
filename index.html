@@ -307,7 +307,7 @@ const works=[
    b:"Soapbox Agency wanted something that stood out, so I gave them a telenovela starring a bar of soap: dramatic chandeliers, dramatic kneeling, dramatic everything. It's ridiculous on purpose. Under the suds, it's a tight motion piece with character animation, camera moves and comic timing that lands in under six seconds. Sound on, por favor.",
    m:V('soapbox-loop','#f3c79a',{p:'soap-opera',full:'soapbox-full'}),feat:1},
   {t:'Ruin Treasure',l:'Game design · Board game, reimagined',c:'My senior-project board game, back from the ruins as a video game. Coins will be stolen. Friendships may be too.',
-   m:I('ruin-treasure','#198d48'),ruin:1},
+   m:I('ruin-treasure','#198d48'),pm:I('rt-featured','#16200f url(work/rt-featured-blur.jpg) center/cover'),ruin:1},
   {t:'ALPS',l:'Explainer animation',c:'Matching students with companies for real casework. Mountains included at no extra cost.',
    b:'ALPS pairs students with companies to work on real cases and projects. My job was to make that pitch quick and clear, with an animated map that takes you from “what is this?” to “where do I sign up?” in one trip.',
    m:V('alps','#fa806f'),link:['https://www.youtube.com/watch?v=dXaH_yDyo7U','Watch the full video ↗']},
@@ -370,9 +370,9 @@ const ruinHTML=w=>`<div class="slides">
     <button type="button" class="flip l" data-to="a">← Back to the video game</button></div>
 </div>`;
 const openLb=i=>{const w=works[i];track('Open work: '+w.t);opener=document.activeElement;
-  if(w.ruin){info.innerHTML=ruinHTML(w);show(w.m);
+  if(w.ruin){info.innerHTML=ruinHTML(w);show(w.pm||w.m);
     const A=info.querySelector('#sA'),B=info.querySelector('#sB');
-    info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:w.m);(toB?B:A).querySelector('.flip').focus()}));
+    info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:(w.pm||w.m));(toB?B:A).querySelector('.flip').focus()}));
     pickList(info,boardGame,'#bg-cap','#bg-gal');
     const f=info.querySelector('#rt'),msg=info.querySelector('#rt-msg');
     info.querySelector('#rt-open').addEventListener('click',()=>{f.hidden=false;info.querySelector('#rt-code').focus()});
