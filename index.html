@@ -110,6 +110,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,248,247,.92);backdro
 #lb .acts .btn{min-height:46px;padding:0 18px;font-size:15px;border-color:#eef1ef;color:#eef1ef}
 #lb .acts .btn.sea{color:#08201a;border-color:var(--sea)}
 #lb form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px}
+#lb form[hidden]{display:none}
+#lb-m.rt-click img{cursor:pointer}
+#lb form.pop{animation:popIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #lb form input{flex:1 1 160px;width:auto;text-transform:uppercase;letter-spacing:.08em}
 #lb .msg{min-height:1.4em;color:var(--sea);font-weight:600}
 #lb .info{position:relative}
@@ -360,7 +364,7 @@ const ruinHTML=w=>`<div class="slides">
   <div class="slide" id="sA"><span class="lab">Video game · In the works</span><h3 id="lb-t">Ruin Treasure</h3>
     <p>The board game is being reimagined as a video game you can play on your phone or in a browser. Make a room, share the code, and start ruining your friends' treasure from the comfort of your couch.</p>
     <div class="acts"><button type="button" class="btn sea" id="rt-open">Enter the secret code</button></div>
-    <form id="rt" hidden><input id="rt-code" aria-label="Secret code" autocomplete="off" placeholder="Secret code"><button class="btn sea" type="submit">Unlock</button></form><p class="msg" id="rt-msg" role="status"></p>
+    <form id="rt" hidden><input id="rt-code" aria-label="Secret code" autocomplete="off" placeholder="Secret code"><button class="btn sea" type="submit">Play</button></form><p class="msg" id="rt-msg" role="status"></p>
     <button type="button" class="flip r" data-to="b">The original board game →</button></div>
   <div class="slide" id="sB" hidden><span class="lab">Board game · Senior project</span><h3>The original board game</h3>
     <p>A game of collecting treasure in ruins while ruining other explorers' treasure. Roll, grab coins, play cards and steal from whoever is winning.</p>
@@ -372,15 +376,18 @@ const ruinHTML=w=>`<div class="slides">
 const openLb=i=>{const w=works[i];track('Open work: '+w.t);opener=document.activeElement;
   if(w.ruin){info.innerHTML=ruinHTML(w);show(w.pm||w.m);
     const A=info.querySelector('#sA'),B=info.querySelector('#sB');
-    info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:(w.pm||w.m));(toB?B:A).querySelector('.flip').focus()}));
+    info.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const toB=f.dataset.to==='b',on=toB?B:A,off=toB?A:B;off.hidden=true;on.hidden=false;on.classList.remove('inR','inL');void on.offsetWidth;on.classList.add(toB?'inR':'inL');show(toB?boardGame[+(info.querySelector('#bg-gal [aria-pressed=true]').dataset.k)].m:(w.pm||w.m));lbm.classList.toggle('rt-click',!toB);(toB?B:A).querySelector('.flip').focus()}));
     pickList(info,boardGame,'#bg-cap','#bg-gal');
     const f=info.querySelector('#rt'),msg=info.querySelector('#rt-msg');
-    info.querySelector('#rt-open').addEventListener('click',()=>{f.hidden=false;info.querySelector('#rt-code').focus()});
+    const reveal=()=>{if(f.hidden){f.hidden=false;f.classList.add('pop')}info.querySelector('#rt-code').focus()};
+    info.querySelector('#rt-open').addEventListener('click',reveal);
+    lbm.classList.add('rt-click');lbm.onclick=e=>{if(!A.hidden&&e.target.closest('img')){track('Ruin image clicked');reveal()}};
     f.addEventListener('submit',e=>{e.preventDefault();const ok=info.querySelector('#rt-code').value.replace(/[\s-]/g,'').toUpperCase()===GAME_CODE;
       if(!ok){track('Ruin code: wrong');msg.textContent="That's not it. The ruins remain unruined.";return}
       track('Ruin code: unlocked');
       msg.textContent='';const o=wipeOrigin(f.querySelector('button[type=submit]'));openGame(o.x,o.y)});
   }else{
+    lbm.onclick=null;lbm.classList.remove('rt-click');
     let h=`<span class="lab">${esc(w.l)}</span><h3 id="lb-t">${esc(w.t)}</h3><p>${esc(w.b)}</p>`;
     if(w.link)h+=`<div class="acts"><a class="btn sea" href="${w.link[0]}" target="_blank" rel="noopener">${esc(w.link[1])}</a></div>`;
     if(w.store)h+=`<div class="acts"><a class="btn or" href="${w.store}">Visit the store →</a></div>`;
@@ -419,7 +426,7 @@ const openGame=(x,y)=>{
   const esc=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};
   addEventListener('keydown',esc,true);back.addEventListener('click',close);
   wipe(pg,x,y,false,()=>{back.focus();if(GAME_URL)go=setTimeout(()=>{location.href=GAME_URL},reduce?600:1400)})};
-const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';document.body.style.overflow='';if(opener)opener.focus()};
+const closeLb=()=>{lb.classList.remove('open');lbm.innerHTML='';lbm.onclick=null;lbm.classList.remove('rt-click');document.body.style.overflow='';if(opener)opener.focus()};
 document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
 document.getElementById('lb-x').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
